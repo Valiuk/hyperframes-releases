@@ -1,7 +1,7 @@
 {
  "site": {
   "channel": "",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "video_base": "https://valiuk.github.io/hyperframes-releases"
  },
  "tools": [
@@ -393,6 +393,27 @@
    ],
    "hosts": [
     "ae"
+   ]
+  },
+  {
+   "id": "speaker-split",
+   "kind": "ae",
+   "status": "release",
+   "name": "Speaker Split",
+   "desc": "Розділяє голоси в аудіо шару чи кліпу: окрема доріжка для кожного спікера (синхронно з відео або лише репліки без пауз), обличчя спікерів, авто-об'єднання фрагментів однієї людини і зразки голосу для клонування в ElevenLabs — лише фрази, де точно звучить одна людина. Рушії: ElevenLabs Scribe, швидкий офлайн або pyannote на GPU. Плагін ставиться за секунди, потрібні частини доставляються прямо в панелі.",
+   "link": "",
+   "releases": [
+    {
+     "v": "2.0.0",
+     "date": "2026-11-30",
+     "notes": "Перший публічний реліз. Рушії Scribe v3 / sherpa-onnx / pyannote community-1, обличчя за рухом губ, режим «тільки репліки», зразки для клонування в ElevenLabs. Компоненти (Python, моделі) встановлюються з панелі.",
+     "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/speaker-split/Speaker-Split-v2.0.0.zip",
+     "size": 59936
+    }
+   ],
+   "hosts": [
+    "ae",
+    "pr"
    ]
   },
   {

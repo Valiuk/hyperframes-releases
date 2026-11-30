@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "Hyperframes — інструменти",
- "updated": "2026-11-27",
+ "updated": "2026-11-30",
  "page": "https://claude.ai/artifact/LkP7XP5o5kyAjJY2CzoPMj",
  "tools": [
   {
@@ -660,6 +660,43 @@
        "label": "Завантажити",
        "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/facecut/FaceCut-v1.0.0.zip",
        "size": 20293
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "speaker-split",
+   "name": "Speaker Split",
+   "type": "ae-plugin",
+   "type_label": "Плагін AE",
+   "description": "Розділяє голоси в аудіо шару чи кліпу: окрема доріжка для кожного спікера (синхронно з відео або лише репліки без пауз), обличчя спікерів, авто-об'єднання фрагментів однієї людини і зразки голосу для клонування в ElevenLabs — лише фрази, де точно звучить одна людина. Рушії: ElevenLabs Scribe, швидкий офлайн або pyannote на GPU. Плагін ставиться за секунди, потрібні частини доставляються прямо в панелі.",
+   "hosts": [
+    "After Effects",
+    "Premiere Pro"
+   ],
+   "version": "2.0.0",
+   "date": "2026-11-30",
+   "notes": "Перший публічний реліз. Рушії Scribe v3 / sherpa-onnx / pyannote community-1, обличчя за рухом губ, режим «тільки репліки», зразки для клонування в ElevenLabs. Компоненти (Python, моделі) встановлюються з панелі.",
+   "installer": true,
+   "warning": null,
+   "downloads": [
+    {
+     "label": "Завантажити",
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/speaker-split/Speaker-Split-v2.0.0.zip",
+     "size": 59936
+    }
+   ],
+   "releases": [
+    {
+     "version": "2.0.0",
+     "date": "2026-11-30",
+     "notes": "Перший публічний реліз. Рушії Scribe v3 / sherpa-onnx / pyannote community-1, обличчя за рухом губ, режим «тільки репліки», зразки для клонування в ElevenLabs. Компоненти (Python, моделі) встановлюються з панелі.",
+     "downloads": [
+      {
+       "label": "Завантажити",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/speaker-split/Speaker-Split-v2.0.0.zip",
+       "size": 59936
       }
      ]
     }
