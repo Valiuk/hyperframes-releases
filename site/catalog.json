@@ -1,7 +1,7 @@
 {
  "site": {
   "channel": "",
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "video_base": "https://valiuk.github.io/hyperframes-releases"
  },
  "tools": [
@@ -68,9 +68,17 @@
    "kind": "ae",
    "status": "release",
    "name": "Субтитри Scribe",
-   "desc": "Транскрипція ElevenLabs Scribe з клікабельними таймкодами слів, переклад (Claude / DeepL) і маркери в AE.",
+   "desc": "Транскрипція ElevenLabs Scribe v3 з клікабельними таймкодами слів: ключові терміни для брендів і назв, переклад українською через Gemini, маркери, ручне розрізання реплік і композиції по спікерах.",
    "link": "",
    "releases": [
+    {
+     "v": "1.1.0",
+     "date": "2026-12-02",
+     "notes": "Scribe v3 за замовчуванням — менше помилок і точніші спікери. Ключові терміни (бренди, назви ігор, імена), додаткові мови, числа цифрами, прибирання слів-паразитів. Порожні відповіді більше не кешуються, файли з кількома аудіодоріжками зводяться в одну.",
+     "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/scribe-subs/AE-Transcribe-v1.1.0.zip",
+     "file": "AE-Transcribe-v1.1.0.zip",
+     "size": 53874
+    },
     {
      "v": "1.0.0",
      "date": "2026-11-20",
