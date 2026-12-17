@@ -1181,6 +1181,60 @@
    ]
   },
   {
+   "id": "clip-paste",
+   "name": "Clip Paste",
+   "type": "ae-plugin",
+   "type_label": "Плагін AE",
+   "description": "Вставляє картинки з буфера обміну прямо в After Effects: скриншот, зображення з браузера, шар із Photoshop/Figma, скопійовані файли чи посилання. Кожна картинка зберігається PNG-файлом у папку поруч із проєктом, імпортується в Project panel і лягає в активну композицію над виділеним шаром. Прозорість зберігається, WebP/AVIF конвертуються, однакові картинки не дублюються.",
+   "hosts": [
+    "After Effects"
+   ],
+   "version": "1.0.0",
+   "date": "2026-12-17",
+   "notes": "Перший реліз. Плагін для After Effects; в архіві install.bat для встановлення в один клік.",
+   "installer": true,
+   "warning": null,
+   "downloads": [
+    {
+     "label": "Завантажити",
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/clip-paste/Clip-Paste-v1.0.0.zip",
+     "size": 15338,
+     "install": {
+      "kind": "cep",
+      "src": "com.hyperframes.clippaste",
+      "folder": "com.hyperframes.clippaste",
+      "bundle_id": "com.hyperframes.clippaste",
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
+     }
+    }
+   ],
+   "guide": [
+    "Встанови плагін: install.bat з архіву або Hyperframes Manager. Перезапусти After Effects і відкрий Window > Extensions > Clip Paste.",
+    "Збережи проєкт — картинки кладуться в папку Clipboard поруч із файлом .aep (якщо проєкт не збережено, панель запропонує це зробити).",
+    "Скопіюй картинку: Win+Shift+S, «Копіювати зображення» в браузері, шар із Photoshop/Figma, файли в Провіднику, «Копіювати як шлях» або посилання на картинку.",
+    "Натисни «Вставити з буфера» або Ctrl+V, коли фокус у панелі. Картинка ляже в активну композицію над виділеним шаром, з поточного кадру; Ctrl+Z скасовує все одним кроком.",
+    "У «Налаштуваннях» — назва папки біля проєкту, префікс файлу, папка в Project panel і масштаб (за замовчуванням вписується в кадр лише зі зменшенням). Мініатюри «Останні» — клік додає картинку в композицію ще раз."
+   ],
+   "releases": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-17",
+     "notes": "Перший реліз. Плагін для After Effects; в архіві install.bat для встановлення в один клік.",
+     "downloads": [
+      {
+       "label": "Завантажити",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/clip-paste/Clip-Paste-v1.0.0.zip",
+       "size": 15338
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "yt-fragment",
    "name": "YT Fragment",
    "type": "app",
