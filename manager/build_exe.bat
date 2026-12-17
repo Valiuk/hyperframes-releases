@@ -21,11 +21,11 @@ set "PY=.venv\Scripts\python.exe"
 "%PY%" -m pip install --upgrade pip >nul
 
 echo [2/3] Встановлюю бібліотеки...
-"%PY%" -m pip install -U pywebview pyinstaller || goto :fail
+"%PY%" -m pip install -U pywebview pyinstaller pywin32 || goto :fail
 
 echo [3/3] Збираю Hyperframes-Manager.exe...
 "%PY%" -m PyInstaller --noconfirm --clean --onefile --windowed --name "Hyperframes-Manager" ^
-  --icon icon.ico --add-data "ui.html;." --hidden-import hfm_core app.py || goto :fail
+  --icon icon.ico --add-data "ui.html;." --add-data "icon.png;." --hidden-import hfm_core --hidden-import win32com.propsys --hidden-import win32com.shell app.py || goto :fail
 
 echo.
 echo Готово: %~dp0dist\Hyperframes-Manager.exe

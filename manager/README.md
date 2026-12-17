@@ -18,3 +18,10 @@
 Самооновлення: блок `manager: {version, url, size, notes}` у кореневому catalog.json;
 `url` — на github.com. Нова версія: підняти `VERSION` у `hfm_core.py`, зібрати, викласти exe
 у `files/manager/`, оновити `site.manager` у `site/catalog.json`.
+
+Сповіщення (коли менеджер закритий):
+- при запуску exe реєструє себе для сповіщень Windows (ярлик у «Пуск» з AppUserModelID `Hyperframes.Manager`,
+  посилання `hfmanager://`) і створює завдання Планувальника «Hyperframes Manager - оновлення»;
+- завдання раз на N годин запускає `Hyperframes-Manager.exe --check`: без вікна перевіряє каталог і показує
+  сповіщення лише про нові версії (запам'ятовує, про що вже сповіщав, у state.json → `notified`);
+- вимикач і частота — кнопка з дзвіночком у менеджері; вимкнення видаляє завдання.

@@ -499,3 +499,137 @@ def apply_self_update(info, progress=None):
                 'move /y "%s" "%s" >nul 2>&1\r\nif errorlevel 1 (set /a N+=1 & if %%N%% lss 30 goto wait)\r\n'
                 'start "" "%s"\r\ndel "%%~f0"\r\n' % (new, cur, cur))
     subprocess.Popen(["cmd", "/c", bat], creationflags=0x08000000 | 0x00000008)
+
+
+# ---------------------------------------------------------------- сповіщення
+AUMID = "Hyperframes.Manager"
+TASK = "Hyperframes Manager - оновлення"
+PROTOCOL = "hfmanager"
+
+
+def _hidden(cmd):
+    return subprocess.run(cmd, capture_output=True, text=True, creationflags=0x08000000 if IS_WIN else 0)
+
+
+def exe_path():
+    return sys.executable if getattr(sys, "frozen", False) else None
+
+
+def register_app(icon_png=None):
+    """Реєструє менеджер для сповіщень Windows і посилання hfmanager:// (без прав адміністратора)."""
+    exe = exe_path()
+    if not IS_WIN or not exe:
+        return False
+    import winreg
+    k = winreg.CreateKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\AppUserModelId\%s" % AUMID)
+    winreg.SetValueEx(k, "DisplayName", 0, winreg.REG_SZ, "Hyperframes Manager")
+    if icon_png:
+        winreg.SetValueEx(k, "IconUri", 0, winreg.REG_SZ, icon_png)
+    winreg.CloseKey(k)
+    k = winreg.CreateKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\%s" % PROTOCOL)
+    winreg.SetValueEx(k, "", 0, winreg.REG_SZ, "URL:Hyperframes Manager")
+    winreg.SetValueEx(k, "URL Protocol", 0, winreg.REG_SZ, "")
+    winreg.CloseKey(k)
+    k = winreg.CreateKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\%s\shell\open\command" % PROTOCOL)
+    winreg.SetValueEx(k, "", 0, winreg.REG_SZ, '"%s" "%%1"' % exe)
+    winreg.CloseKey(k)
+    return start_menu_shortcut(exe)
+
+
+def _shortcut_path():
+    return os.path.join(paths()["appdata"], "Microsoft", "Windows", "Start Menu", "Programs", "Hyperframes Manager.lnk")
+
+
+def start_menu_shortcut(exe):
+    """Ярлик у «Пуск» з AppUserModelID — без нього Windows 10 не показує сповіщення від програми."""
+    try:
+        import pythoncom
+        from win32com.shell import shell
+        from win32com.propsys import propsys, pscon
+        link = pythoncom.CoCreateInstance(shell.CLSID_ShellLink, None, pythoncom.CLSCTX_INPROC_SERVER, shell.IID_IShellLink)
+        link.SetPath(exe)
+        link.SetWorkingDirectory(os.path.dirname(exe))
+        link.SetIconLocation(exe, 0)
+        store = link.QueryInterface(propsys.IID_IPropertyStore)
+        store.SetValue(pscon.PKEY_AppUserModel_ID, propsys.PROPVARIANTType(AUMID, pythoncom.VT_LPWSTR))
+        store.Commit()
+        link.QueryInterface(pythoncom.IID_IPersistFile).Save(_shortcut_path(), 0)
+        return True
+    except Exception:
+        return False
+
+
+POWERSHELL_AUMID = "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe"
+
+
+def set_schedule(enabled, hours=3):
+    """Завдання в Планувальнику Windows: запускати перевірку оновлень раз на N годин."""
+    exe = exe_path()
+    if not IS_WIN or not exe:
+        return False
+    if not enabled:
+        _hidden(["schtasks", "/Delete", "/TN", TASK, "/F"])
+        return True
+    hours = max(1, min(24, int(hours or 3)))
+    r = _hidden(["schtasks", "/Create", "/F", "/TN", TASK, "/SC", "HOURLY", "/MO", str(hours),
+                 "/TR", '"%s" --check' % exe])
+    return r.returncode == 0
+
+
+def schedule_exists():
+    if not IS_WIN:
+        return False
+    return _hidden(["schtasks", "/Query", "/TN", TASK]).returncode == 0
+
+
+def toast(title, body, launch="hfmanager://open"):
+    if not IS_WIN:
+        print("[toast]", title, "—", body)
+        return
+    from xml.sax.saxutils import escape
+    xml = ('<toast activationType="protocol" launch="%s"><visual><binding template="ToastGeneric">'
+           '<text>%s</text><text>%s</text></binding></visual>'
+           '<actions><action content="Відкрити менеджер" activationType="protocol" arguments="%s"/></actions></toast>'
+           ) % (escape(launch), escape(title), escape(body), escape(launch))
+    ps = ("[Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=WindowsRuntime]>$null;"
+          "[Windows.Data.Xml.Dom.XmlDocument,Windows.Data.Xml.Dom.XmlDocument,ContentType=WindowsRuntime]>$null;"
+          "$x=New-Object Windows.Data.Xml.Dom.XmlDocument;$x.LoadXml([Console]::In.ReadToEnd());"
+          "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('%s').Show("
+          "[Windows.UI.Notifications.ToastNotification]::new($x))") % (
+        AUMID if os.path.exists(_shortcut_path()) else POWERSHELL_AUMID.replace("\\\\", "\\"))
+    subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], input=xml, text=True,
+                   encoding="utf-8", capture_output=True, creationflags=0x08000000)
+
+
+def pending_updates(catalog, state):
+    """Що можна оновити: [(id, name, version)] + оновлення самого менеджера."""
+    out = [(s["id"], s["name"], s["version"]) for s in status(catalog, state) if s["status"] in ("update", "partial")]
+    m = manager_update(catalog)
+    if m:
+        out.append(("__manager", "Hyperframes Manager", m["version"]))
+    return out
+
+
+def check_and_notify(force=False):
+    """Запускається Планувальником (exe --check): сповіщає лише про нові версії, без повторів."""
+    state = State()
+    prefs = state.data.get("prefs", {})
+    if prefs.get("notify") is False and not force:
+        return []
+    try:
+        catalog, offline = fetch_catalog()
+    except Exception:
+        return []
+    if offline and not force:
+        return []
+    ups = pending_updates(catalog, state)
+    seen = state.data.setdefault("notified", {})
+    fresh = [u for u in ups if force or seen.get(u[0]) != u[2]]
+    if fresh:
+        names = ", ".join("%s %s" % (n, v) for _, n, v in fresh[:3]) + (" і ще %d" % (len(fresh) - 3) if len(fresh) > 3 else "")
+        title = "Є оновлення: %d" % len(ups) if len(ups) > 1 else "Є оновлення"
+        toast(title, "Нове: " + names + ". Натисни, щоб відкрити менеджер.")
+        for i, _, v in fresh:
+            seen[i] = v
+        state.save()
+    return fresh

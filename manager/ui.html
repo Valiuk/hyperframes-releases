@@ -84,6 +84,15 @@ main{flex:1;overflow:auto;padding:4px 24px 24px}
 .card .more .menu{left:0;right:auto}
 .badge{font-size:11px;font-weight:600;border-radius:5px;padding:1px 6px;white-space:nowrap}
 .badge.ok{color:var(--ok);background:#173225}.badge.update,.badge.partial{color:#1a1205;background:var(--upd)}
+
+.settings{width:320px;padding:12px;display:grid;gap:10px;top:42px}
+.settings .sw{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.settings .sw input{width:18px;height:18px;margin-top:2px;accent-color:var(--cti)}
+.settings .sw span{display:grid;font-weight:600}
+.settings small{color:var(--mute);font-weight:400;font-size:12px}
+.settings .row2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.settings select{font:13px "Segoe UI",sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:30px;padding:0 6px}
+.settings button{border:1px solid var(--line);background:var(--panel2);text-align:center;font-weight:600}
 footer{padding:8px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;display:flex;gap:12px}
 footer a{color:var(--mute)}
 @media(max-width:820px){.row{grid-template-columns:12px minmax(0,1fr)}.acts{grid-column:2;grid-row:auto;justify-content:flex-start}}
@@ -98,6 +107,13 @@ footer a{color:var(--mute)}
     <span class="count" id="count"></span>
     <button class="upd" id="updAll" hidden>Оновити все</button>
     <button class="ghost" id="reload">Перевірити оновлення</button>
+    <span class="more"><button class="ghost" id="setBtn" aria-label="Налаштування" title="Налаштування"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+      <div class="menu settings" id="settings" hidden>
+        <label class="sw"><input type="checkbox" id="nOn"><span>Сповіщення про оновлення<small>Приходять, навіть коли менеджер закритий</small></span></label>
+        <label class="row2">Перевіряти<select id="nHours"><option value="1">щогодини</option><option value="3">кожні 3 години</option><option value="6">кожні 6 годин</option><option value="12">двічі на день</option><option value="24">раз на день</option></select></label>
+        <button id="nTest">Надіслати тестове сповіщення</button>
+        <small id="nNote"></small>
+      </div></span>
   </div>
 </header>
 <div class="banners" id="banners"></div>
@@ -246,6 +262,15 @@ document.addEventListener('click',e=>{
 });
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 $('reload').onclick=()=>load(true);
+function syncSettings(){const p=D.prefs||{};$('nOn').checked=p.notify!==false;$('nHours').value=String(p.notify_hours||3);
+  const can=D.can_notify;$('nOn').disabled=$('nHours').disabled=$('nTest').disabled=!can;$('nHours').disabled=!can||p.notify===false;
+  $('nNote').textContent=can?(p.notify===false?'Сповіщення вимкнено. Оновлення видно лише тут, у менеджері.':'Клік по сповіщенню відкриває менеджер.'):'Сповіщення працюють у зібраній програмі (.exe).'}
+$('setBtn').onclick=e=>{e.stopPropagation();const s=$('settings');s.hidden=!s.hidden;if(!s.hidden)syncSettings()};
+$('settings').addEventListener('click',e=>e.stopPropagation());
+$('nOn').onchange=async e=>{D.prefs=Object.assign(D.prefs||{},{notify:e.target.checked});await api().set_pref('notify',e.target.checked);syncSettings()};
+$('nHours').onchange=async e=>{D.prefs=Object.assign(D.prefs||{},{notify_hours:+e.target.value});await api().set_pref('notify_hours',+e.target.value)};
+$('nTest').onclick=()=>{api().test_notify();toast(['Тестове сповіщення надіслано — глянь у правий нижній кут екрана.'])};
+document.addEventListener('click',()=>{$('settings').hidden=true});
 const setView=v=>{view=v;render();try{api().set_pref('view',v)}catch(e){}};
 $('vList').onclick=()=>setView('list');$('vGrid').onclick=()=>setView('grid');
 $('updAll').onclick=async()=>{const n=await api().update_all();if(n)toast([`Оновлюю: ${n}`])};

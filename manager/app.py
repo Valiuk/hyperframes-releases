@@ -65,13 +65,28 @@ class Api:
             "version": core.VERSION, "offline": offline, "updated": self.catalog.get("updated"),
             "tools": core.status(self.catalog, self.state), "busy": sorted(self.busy),
             "manager_update": upd, "adobe": core.adobe_running(),
-            "prefs": self.state.data.get("prefs", {}),
+            "prefs": dict({"notify": True, "notify_hours": 3}, **self.state.data.get("prefs", {})),
+            "can_notify": core.IS_WIN and bool(core.exe_path()),
         }
 
     def set_pref(self, key, value):
-        if key in ("view",) and value in ("list", "grid"):
-            self.state.data.setdefault("prefs", {})[key] = value
-            self.state.save()
+        prefs = self.state.data.setdefault("prefs", {})
+        if key == "view" and value in ("list", "grid"):
+            prefs[key] = value
+        elif key == "notify":
+            prefs[key] = bool(value)
+            core.set_schedule(bool(value), prefs.get("notify_hours", 3))
+        elif key == "notify_hours" and int(value) in (1, 3, 6, 12, 24):
+            prefs[key] = int(value)
+            if prefs.get("notify", True):
+                core.set_schedule(True, int(value))
+        else:
+            return False
+        self.state.save()
+        return True
+
+    def test_notify(self):
+        core.toast("Hyperframes Manager", "Так виглядатимуть сповіщення про нові версії плагінів.")
         return True
 
     def install(self, tid, optional=False):
@@ -124,8 +139,31 @@ class Api:
         return self._queue("__manager", run)
 
 
+def setup_background(api):
+    """Перший запуск і кожен наступний: зареєструвати сповіщення й (пере)створити завдання з актуальним шляхом exe."""
+    try:
+        prefs = api.state.data.setdefault("prefs", {})
+        icon = os.path.join(core.paths()["data"], "icon.png")
+        if not os.path.exists(icon) and os.path.exists(resource("icon.png")):
+            os.makedirs(os.path.dirname(icon), exist_ok=True)
+            import shutil
+            shutil.copy2(resource("icon.png"), icon)
+        core.register_app(icon if os.path.exists(icon) else None)
+        if prefs.get("notify", True):
+            if prefs.get("task_exe") != core.exe_path() or not core.schedule_exists():
+                if core.set_schedule(True, prefs.get("notify_hours", 3)):
+                    prefs["task_exe"] = core.exe_path()
+                    api.state.save()
+    except Exception:
+        traceback.print_exc()
+
+
 def main():
+    if "--check" in sys.argv:  # запуск з Планувальника: лише перевірка й сповіщення, без вікна
+        core.check_and_notify()
+        return
     api = Api()
+    threading.Thread(target=setup_background, args=(api,), daemon=True).start()
     win = webview.create_window("Hyperframes Manager", resource("ui.html"), js_api=api,
                                 width=1060, height=760, min_size=(760, 520), background_color="#131418")
     api.window = win
