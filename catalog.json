@@ -489,24 +489,46 @@
    "name": "iyo Spaces",
    "type": "ae-plugin",
    "type_label": "Плагін AE",
-   "description": "Завантажує файли з просторів spaces.iyo.gg прямо в проєкт After Effects.",
+   "description": "Завантажує файли з просторів spaces.iyo.gg прямо в проєкт After Effects і Premiere Pro та відправляє рендери назад. Розширення Chrome iyo Bridge дає вхід без ключів і AI-асистента на самому сайті.",
    "hosts": [
     "After Effects",
     "Premiere Pro"
    ],
-   "version": "1.4.0",
-   "date": "2026-11-20",
-   "notes": "Плагін для After Effects. В архіві install.bat для встановлення в один клік.",
+   "version": "1.4.1",
+   "date": "2026-12-17",
+   "notes": "Панель для AE і Premiere: три режими перегляду (сітка, ланцюжки нод, мапа), пошук за промптами, обране, відправка рендера чи кадру назад у спейс; виправлено сітку, що стискалася до смужок, коли файлів багато, і помилку імпорту PNG. Розширення Chrome iyo Bridge 1.4: вхід у панель без ключів, AI-асистент на spaces.iyo.gg (Gemini) — план і створення нод, персонажі з бібліотеки, голосовий ввід, вирівнювання нод.",
    "installer": true,
    "warning": null,
    "downloads": [
     {
-     "label": "Завантажити",
-     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/iyo-spaces/iyo-Spaces-v1.4.0.zip",
-     "size": 37021
+     "label": "Панель AE / Premiere",
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/iyo-spaces/iyo-Spaces-v1.4.1.zip",
+     "size": 37342
+    },
+    {
+     "label": "Розширення Chrome iyo Bridge",
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/iyo-spaces/iyo-Bridge-Chrome-v1.4.0.zip",
+     "size": 62029
     }
    ],
    "releases": [
+    {
+     "version": "1.4.1",
+     "date": "2026-12-17",
+     "notes": "Панель для AE і Premiere: три режими перегляду (сітка, ланцюжки нод, мапа), пошук за промптами, обране, відправка рендера чи кадру назад у спейс; виправлено сітку, що стискалася до смужок, коли файлів багато, і помилку імпорту PNG. Розширення Chrome iyo Bridge 1.4: вхід у панель без ключів, AI-асистент на spaces.iyo.gg (Gemini) — план і створення нод, персонажі з бібліотеки, голосовий ввід, вирівнювання нод.",
+     "downloads": [
+      {
+       "label": "Панель AE / Premiere",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/iyo-spaces/iyo-Spaces-v1.4.1.zip",
+       "size": 37342
+      },
+      {
+       "label": "Розширення Chrome iyo Bridge",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/iyo-spaces/iyo-Bridge-Chrome-v1.4.0.zip",
+       "size": 62029
+      }
+     ]
+    },
     {
      "version": "1.4.0",
      "date": "2026-11-20",
