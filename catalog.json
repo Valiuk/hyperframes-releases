@@ -4,10 +4,10 @@
  "updated": "2026-12-17",
  "page": "https://claude.ai/artifact/LkP7XP5o5kyAjJY2CzoPMj",
  "manager": {
-  "version": "1.0.0",
-  "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.0.exe",
-  "size": 15788924,
-  "notes": "перша версія"
+  "version": "1.0.1",
+  "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.1.exe",
+  "size": 15789603,
+  "notes": "сам перевіряє оновлення кожні 30 хв, поки вікно відкрите, і при поверненні у вікно"
  },
  "tools": [
   {
@@ -17,16 +17,16 @@
    "type_label": "Програма",
    "description": "Програма для Windows, що ставить і оновлює всі плагіни й програми Hyperframes однією кнопкою: знаходить уже встановлене, «Оновити все», сповіщення про нові версії навіть коли вона закрита. Оновлює й сама себе.",
    "hosts": [],
-   "version": "1.0.0",
+   "version": "1.0.1",
    "date": "2026-12-17",
-   "notes": "Перша версія: каталог списком або сіткою, встановлення й оновлення одним кліком, прибирання старих копій з Program Files, сповіщення Windows.",
+   "notes": "Сам перевіряє нові версії кожні 30 хв, поки вікно відкрите, і коли повертаєшся у вікно; показує, що саме оновилося.",
    "installer": false,
    "warning": "Windows може показати «Windows захистила ваш ПК» — натисни «Докладніше» → «Виконати все одно». Поклади exe у постійну папку (наприклад, «Документи») і запускай звідти.",
    "downloads": [
     {
      "label": "Завантажити",
-     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.0.exe",
-     "size": 15788924,
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.1.exe",
+     "size": 15789603,
      "install": {
       "kind": "self",
       "platforms": [
@@ -36,6 +36,18 @@
     }
    ],
    "releases": [
+    {
+     "version": "1.0.1",
+     "date": "2026-12-17",
+     "notes": "Сам перевіряє нові версії кожні 30 хв, поки вікно відкрите, і коли повертаєшся у вікно; показує, що саме оновилося.",
+     "downloads": [
+      {
+       "label": "Завантажити",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.1.exe",
+       "size": 15789603
+      }
+     ]
+    },
     {
      "version": "1.0.0",
      "date": "2026-12-17",
