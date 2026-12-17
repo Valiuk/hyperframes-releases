@@ -22,7 +22,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/ae-kit/AE-Kit-v1.0.0.zip",
-     "size": 29818
+     "size": 29818,
+     "install": {
+      "kind": "cep",
+      "src": "com.ivan.aekit",
+      "folder": "com.ivan.aekit",
+      "bundle_id": "com.ivan.aekit",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -58,7 +65,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/sync-lip/Sync-Lip-v1.3.0.zip",
-     "size": 70020
+     "size": 70020,
+     "install": {
+      "kind": "cep",
+      "src": "com.hyperframes.aesync",
+      "folder": "com.hyperframes.aesync",
+      "bundle_id": "com.hyperframes.aesync",
+      "bundle_version": "1.3.0"
+     }
     }
    ],
    "releases": [
@@ -118,7 +132,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/scribe-subs/AE-Transcribe-v1.1.0.zip",
-     "size": 53874
+     "size": 53874,
+     "install": {
+      "kind": "cep",
+      "src": "ae-transcribe",
+      "folder": "ae-transcribe",
+      "bundle_id": "com.hyperframes.aetranscribe",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -166,7 +187,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/currency-fiddler/Currency-Fiddler-v1.0.0.zip",
-     "size": 32024
+     "size": 32024,
+     "install": {
+      "kind": "cep",
+      "src": "CurrencyFiddler",
+      "folder": "CurrencyFiddler",
+      "bundle_id": "com.hyperframes.currencyfiddler",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -202,7 +230,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/smart-rename/Smart-Rename-v1.1.1.zip",
-     "size": 30873
+     "size": 30873,
+     "install": {
+      "kind": "cep",
+      "src": "com.hyperframes.smartrename",
+      "folder": "com.hyperframes.smartrename",
+      "bundle_id": "com.hyperframes.smartrename",
+      "bundle_version": "1.1.1"
+     }
     }
    ],
    "releases": [
@@ -238,7 +273,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/hf-elastic/Hyperframes-Elastic-v1.0.0.zip",
-     "size": 15998
+     "size": 15998,
+     "install": {
+      "kind": "cep",
+      "src": "hf-elastic",
+      "folder": "hf-elastic",
+      "bundle_id": "com.hyperframes.elastic",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -274,7 +316,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/asset-library/Hyperframes-Library-v1.0.0.zip",
-     "size": 21599
+     "size": 21599,
+     "install": {
+      "kind": "cep",
+      "src": "com.hyperframes.library",
+      "folder": "com.hyperframes.library",
+      "bundle_id": "com.hyperframes.library",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -310,7 +359,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/spine-export/Spine-Export-v1.0.0.zip",
-     "size": 345125
+     "size": 345125,
+     "install": {
+      "kind": "cep",
+      "src": "com.hyperframes.spineexport",
+      "folder": "com.hyperframes.spineexport",
+      "bundle_id": "com.hyperframes.spineexport",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -346,7 +402,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/phone-insert/HF-Screen-Fit-v0.4.1.zip",
-     "size": 20974
+     "size": 20974,
+     "install": {
+      "kind": "cep",
+      "src": "HF_ScreenFit",
+      "folder": "HF_ScreenFit",
+      "bundle_id": "com.hyperframes.screenfit",
+      "bundle_version": "0.4.1"
+     }
     }
    ],
    "releases": [
@@ -394,7 +457,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/split-screen/HF-Split-Screen-v1.0.0.zip",
-     "size": 10481
+     "size": 10481,
+     "install": {
+      "kind": "cep",
+      "src": "HF_SplitScreen",
+      "folder": "HF_SplitScreen",
+      "bundle_id": "com.hyperframes.splitscreen",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -430,7 +500,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/ae-upscale/Hyperframes-Upscale-AE-v1.0.0.zip",
-     "size": 57348660
+     "size": 57348660,
+     "install": {
+      "kind": "cep",
+      "src": "HFUpscale",
+      "folder": "HFUpscale",
+      "bundle_id": "com.hyperframes.upscale",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -466,7 +543,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/ai-assistant/Hyperframes-Agent-v1.0.1.zip",
-     "size": 31915
+     "size": 31915,
+     "install": {
+      "kind": "cep",
+      "src": "com.hyperframes.aeagent",
+      "folder": "com.hyperframes.aeagent",
+      "bundle_id": "com.hyperframes.aeagent",
+      "bundle_version": "1.0.1"
+     }
     }
    ],
    "releases": [
@@ -503,12 +587,23 @@
     {
      "label": "Панель AE / Premiere",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/iyo-spaces/iyo-Spaces-v1.4.1.zip",
-     "size": 37342
+     "size": 37342,
+     "install": {
+      "kind": "cep",
+      "src": "com.hyperframes.iyospaces",
+      "folder": "com.hyperframes.iyospaces",
+      "bundle_id": "com.hyperframes.iyospaces",
+      "bundle_version": "1.4.1"
+     }
     },
     {
      "label": "Розширення Chrome iyo Bridge",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/iyo-spaces/iyo-Bridge-Chrome-v1.4.0.zip",
-     "size": 62029
+     "size": 62029,
+     "install": {
+      "kind": "chrome",
+      "src": "iyo-bridge-chrome"
+     }
     }
    ],
    "releases": [
@@ -561,7 +656,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/propainter/HF-ProPainter-v1.0.0.zip",
-     "size": 21658
+     "size": 21658,
+     "install": {
+      "kind": "cep",
+      "src": "HF_ProPainter",
+      "folder": "HF_ProPainter",
+      "bundle_id": "com.hyperframes.propainter",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -597,7 +699,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/text-styles/HF-Text-Styles-v0.17.2.zip",
-     "size": 77484
+     "size": 77484,
+     "install": {
+      "kind": "cep",
+      "src": "com.hyperframes.textstyles",
+      "folder": "com.hyperframes.textstyles",
+      "bundle_id": "com.hyperframes.textstyles",
+      "bundle_version": "0.17.2"
+     }
     }
    ],
    "releases": [
@@ -645,7 +754,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/remove-bg/HF-RemoveBG-v1.0.0.zip",
-     "size": 9176
+     "size": 9176,
+     "install": {
+      "kind": "cep",
+      "src": "HF_RemoveBG",
+      "folder": "HF_RemoveBG",
+      "bundle_id": "com.hyperframes.removebg",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -681,7 +797,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/facecut/FaceCut-v1.0.0.zip",
-     "size": 20293
+     "size": 20293,
+     "install": {
+      "kind": "cep",
+      "src": "FaceCut",
+      "folder": "FaceCut",
+      "bundle_id": "com.hyperframes.facecut",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -718,7 +841,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/speaker-split/Speaker-Split-v2.0.0.zip",
-     "size": 59936
+     "size": 59936,
+     "install": {
+      "kind": "cep",
+      "src": "SpeakerSplit",
+      "folder": "com.hyperframes.speakersplit",
+      "bundle_id": "com.hyperframes.speakersplit",
+      "bundle_version": "2.0.0"
+     }
     }
    ],
    "releases": [
@@ -755,12 +885,23 @@
     {
      "label": "Встановлювач для Windows",
      "url": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.2/YT-Fragment-Setup-v1.1.2.exe",
-     "size": 171301001
+     "size": 171301001,
+     "install": {
+      "kind": "setup",
+      "detect": "%LOCALAPPDATA%\\Programs\\YT Fragment\\YT Fragment.exe"
+     }
     },
     {
      "label": "Плагін AE + Premiere",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/yt-fragment/YT-Fragment-AE-v1.1.1.zip",
-     "size": 14010
+     "size": 14010,
+     "install": {
+      "kind": "cep",
+      "src": "YTFragment",
+      "folder": "YTFragment",
+      "bundle_id": "com.hyperframes.ytfragment",
+      "bundle_version": "1.1.1"
+     }
     }
    ],
    "releases": [
@@ -867,7 +1008,11 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/compressor/VideoCompressor-v1.0.0.zip",
-     "size": 45311150
+     "size": 45311150,
+     "install": {
+      "kind": "app",
+      "run": "VideoCompressor.exe"
+     }
     }
    ],
    "releases": [
@@ -901,7 +1046,11 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/video-finder/Nyshporka-v2.0.0.zip",
-     "size": 37866
+     "size": 37866,
+     "install": {
+      "kind": "web",
+      "open": "nyshporka.html"
+     }
     }
    ],
    "releases": [
@@ -947,17 +1096,29 @@
     {
      "label": "Telegram",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/chat-mockups/Telegram-Mockup-v1.0.0.zip",
-     "size": 1055493
+     "size": 1055493,
+     "install": {
+      "kind": "web",
+      "open": "telegram_chat_mockup.html"
+     }
     },
     {
      "label": "Instagram",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/chat-mockups/Instagram-Mockup-v1.0.0.zip",
-     "size": 45973
+     "size": 45973,
+     "install": {
+      "kind": "web",
+      "open": "instagram_comments_mockup.html"
+     }
     },
     {
      "label": "Facebook",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/chat-mockups/Facebook-Mockup-v1.0.0.zip",
-     "size": 46061
+     "size": 46061,
+     "install": {
+      "kind": "web",
+      "open": "facebook_comments_mockup.html"
+     }
     }
    ],
    "releases": [
@@ -1003,7 +1164,14 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/gemini-translate/Gemini-Translate-v1.0.0.zip",
-     "size": 16098
+     "size": 16098,
+     "install": {
+      "kind": "cep",
+      "src": "com.hyperframes.geminitranslate",
+      "folder": "com.hyperframes.geminitranslate",
+      "bundle_id": "com.hyperframes.geminitranslate",
+      "bundle_version": "1.0.0"
+     }
     }
    ],
    "releases": [
@@ -1039,7 +1207,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/extract-layers/ExtractLayers-v1.0.0.zip",
-     "size": 3337
+     "size": 3337,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1075,12 +1246,19 @@
     {
      "label": "Шаблон .aep",
      "url": "https://github.com/Valiuk/hyperframes-releases/releases/download/phone-slot-spin-v1.0.0/phone.slot.spin.v1.converted.folder.zip",
-     "size": 1232076744
+     "size": 1232076744,
+     "install": {
+      "kind": "files",
+      "optional": true
+     }
     },
     {
      "label": "Скрипти шаблону",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/phone-slot-spin/HF-Phone-Slot-Spin-Scripts-v1.0.0.zip",
-     "size": 20174
+     "size": 20174,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1121,7 +1299,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-spin-plan/HF-Spin-Plan-v1.1.0.zip",
-     "size": 863033
+     "size": 863033,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1157,7 +1338,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-coin-strike/HF-Slot-CoinStrike-v1.1.0.zip",
-     "size": 16749328
+     "size": 16749328,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1193,7 +1377,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-pink-joker/HF-Slot-PinkJoker-v1.1.0.zip",
-     "size": 17183776
+     "size": 17183776,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1229,7 +1416,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-coin-volcano/HF-Slot-CoinVolcano-v1.1.0.zip",
-     "size": 19326538
+     "size": 19326538,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1265,7 +1455,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-burning-hot-40/HF-Slot-BurningHot40-v1.1.0.zip",
-     "size": 3040606
+     "size": 3040606,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1301,7 +1494,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-book-of-ra/HF-Slot-BookOfRa-v1.1.0.zip",
-     "size": 5673743
+     "size": 5673743,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1337,7 +1533,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-fortune-garuda-500/HF-Slot-FortuneGaruda500-v1.1.0.zip",
-     "size": 2953390
+     "size": 2953390,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1373,7 +1572,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-fortune-tiger/HF-Slot-FortuneTiger-v1.1.0.zip",
-     "size": 2830910
+     "size": 2830910,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1409,7 +1611,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-mystic-fortune/HF-Slot-MysticFortune-v1.1.0.zip",
-     "size": 1592407
+     "size": 1592407,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1445,7 +1650,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-shining-crown/HF-Slot-ShiningCrown-v1.1.0.zip",
-     "size": 2309046
+     "size": 2309046,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1481,7 +1689,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-double-bubble/HF-Slot-DoubleBubble-v1.1.0.zip",
-     "size": 1645100
+     "size": 1645100,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1517,7 +1728,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-sun-of-egypt/HF-Slot-SunOfEgypt-v1.1.0.zip",
-     "size": 3000374
+     "size": 3000374,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1553,7 +1767,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-big-bass-bonanza/HF-Slot-BigBassBonanza-v1.1.0.zip",
-     "size": 6087676
+     "size": 6087676,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1589,7 +1806,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-buffalo-king/HF-Slot-BuffaloKing-v1.1.0.zip",
-     "size": 8973154
+     "size": 8973154,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1625,7 +1845,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-cowboy-coins/HF-Slot-CowboyCoins-v1.1.0.zip",
-     "size": 13863989
+     "size": 13863989,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1661,7 +1884,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-da-vincis-treasure/HF-Slot-DaVincisTreasure-v1.1.0.zip",
-     "size": 13269119
+     "size": 13269119,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1697,7 +1923,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-fire-stampede/HF-Slot-FireStampede-v1.1.0.zip",
-     "size": 9963641
+     "size": 9963641,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1733,7 +1962,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-gates-of-olympus/HF-Slot-GatesOfOlympus-v1.1.0.zip",
-     "size": 12233191
+     "size": 12233191,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1769,7 +2001,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-gold-rush/HF-Slot-GoldRush-v1.1.0.zip",
-     "size": 14350225
+     "size": 14350225,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1805,7 +2040,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-great-rhino/HF-Slot-GreatRhino-v1.1.0.zip",
-     "size": 19502955
+     "size": 19502955,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1841,7 +2079,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-madame-destiny/HF-Slot-MadameDestiny-v1.1.0.zip",
-     "size": 18988703
+     "size": 18988703,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1877,7 +2118,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-sugar-rush/HF-Slot-SugarRush-v1.1.0.zip",
-     "size": 11054471
+     "size": 11054471,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1913,7 +2157,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-sweet-bonanza/HF-Slot-SweetBonanza-v1.1.0.zip",
-     "size": 14077227
+     "size": 14077227,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1949,7 +2196,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-the-dog-house-megaways/HF-Slot-TheDogHouseMegaways-v1.1.0.zip",
-     "size": 12513302
+     "size": 12513302,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -1985,7 +2235,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-wolf-gold/HF-Slot-WolfGold-v1.1.0.zip",
-     "size": 6337113
+     "size": 6337113,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -2021,7 +2274,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-lucky-dragons/HF-Slot-LuckyDragons-v1.1.0.zip",
-     "size": 7431286
+     "size": 7431286,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -2057,7 +2313,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-3-genie-wishes/HF-Slot-3GenieWishes-v1.1.0.zip",
-     "size": 18368032
+     "size": 18368032,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -2093,7 +2352,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-gates-of-olympus-1000/HF-Slot-GatesOfOlympus1000-v1.1.0.zip",
-     "size": 12673581
+     "size": 12673581,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -2129,7 +2391,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-sweet-bonanza-1000/HF-Slot-SweetBonanza1000-v1.1.0.zip",
-     "size": 14339118
+     "size": 14339118,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -2165,7 +2430,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-fruit-party/HF-Slot-FruitParty-v1.1.0.zip",
-     "size": 13626380
+     "size": 13626380,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [
@@ -2201,7 +2469,10 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-gravity-bonanza/HF-Slot-GravityBonanza-v1.1.0.zip",
-     "size": 3081986
+     "size": 3081986,
+     "install": {
+      "kind": "files"
+     }
     }
    ],
    "releases": [

@@ -34,3 +34,9 @@
 - Поля картки: `guide` — кроки «Як користуватися»; `symbols: {img, count}` — таблиця символів (файл публікується разом з index.html як `slots/<id>.webp`). Картки з `symbols` не показуються на таймлайні.
 - Повний шаблон .aep (1,2 ГБ) — у GitHub Releases, тег `phone-slot-spin-v1.0.0`, файл `phone.slot.spin.v1.converted.folder.zip`; на картці `phone-slot-spin` першою кнопкою. Іван хоче, щоб для слотів великий шаблон був не потрібен — основний шлях build_slot.jsx.
 - Вбудовані ігри шаблону (19 шт., Pragmatic Play): code `P01..P19`, витягнуті з PSD шаблону (`tools/slots/extract_builtin.py` → `builtin_build.py`; індекс шару PSD: слоти 1..15 → 20-слот, 16→3, 17→2, 18→1, 19→0). По 9 символів. Book of Ra / Mystic Fortune — окремі слоти, вже додані раніше.
+
+## Hyperframes Manager (папка `manager/`)
+- Програма для Windows (Python + pywebview): читає кореневий catalog.json, знаходить встановлене, ставить/оновлює одною кнопкою, «Оновити все», самооновлення. Опис — `manager/README.md`.
+- Вона покладається на `downloads[].install` у публічному каталозі (генерує build.py з архівів: `cep` {src, folder, bundle_id, bundle_version} / `app` {run} / `web` {open} / `chrome` {src} / `setup` {detect} / `files` {optional}). Новий тип архіву → перевірити, що build.py визначає його правильно. Для встановлювачів .exe — поле `app_path` у інструмента site/catalog.json (шлях до exe після встановлення).
+- Версію CEP-плагіна менеджер звіряє з `ExtensionBundleVersion` у manifest — при релізі плагіна піднімати її в manifest.
+- Новий реліз менеджера: підняти `VERSION` у `manager/hfm_core.py`, Іван збирає `manager\build_exe.bat` → exe у `files/manager/Hyperframes-Manager-v<версія>.exe`, у site/catalog.json `site.manager = {version, url, size, notes}` + реліз картки `hyperframes-manager`.
