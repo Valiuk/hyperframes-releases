@@ -167,7 +167,7 @@ function render(){
   if(prog.__manager)b+=`<div class="banner"><span>${esc(prog.__manager.text)} · ${Math.round(prog.__manager.x*100)}%</span></div>`;
   if(D.offline)b+='<div class="banner red"><span>Немає зв’язку з GitHub — показую останній збережений каталог.</span></div>';
   const sys=D.tools.filter(t=>t.system_copy&&t.status!=='none').length;
-  if(sys)b+=`<div class="banner"><span>Панелі зі старою копією в Program Files: ${sys}. Менеджер ставить нові версії у твій профіль — стару копію можна прибрати в меню «⋯» біля панелі.</span></div>`;
+  if(sys)b+=`<div class="banner"><span>Панелі зі старою копією в Program Files: ${sys}. Під час оновлення менеджер прибере її сам (Windows попросить дозвіл), або зараз — у меню «⋯» біля панелі.</span></div>`;
   $('banners').innerHTML=b;
   $('ver').textContent='v'+D.version;
   $('upd').textContent=D.updated?`Каталог оновлено ${new Date(D.updated).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}`:'';
@@ -184,6 +184,7 @@ window.hfm={
   queued(id){D.busy=[...new Set([...(D.busy||[]),id])];render()},
   done(id,ok,notes){delete prog[id];D.busy=(D.busy||[]).filter(x=>x!==id);
     const t=D.tools.find(x=>x.id===id);
+    if(id==='__cleanup'){if(notes.length)toast(notes,!ok);return}
     if(ok)toast([`${t?t.name:'Менеджер'}: готово.`,...notes]);else toast([`${t?t.name:'Менеджер'}: ${notes[0]||'помилка'}`],true)},
   refresh(){load(false)},
   restarting(){toast(['Менеджер перезапускається з новою версією…'])}

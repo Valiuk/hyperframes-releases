@@ -75,10 +75,15 @@ class Api:
         return self._queue(tid, lambda: core.install_tool(t, self.state, prog, include_optional=optional))
 
     def update_all(self):
+        old = []  # старі копії з Program Files збираємо з усіх панелей і прибираємо одним запитом
         n = 0
         for s in core.status(self.catalog, self.state):
             if s["status"] in ("update", "partial"):
-                n += bool(self.install(s["id"]))
+                t = self._tool(s["id"])
+                prog = (lambda tid: (lambda x, text: self._js("progress", tid, x, text)))(t["id"])
+                n += bool(self._queue(t["id"], (lambda t, prog: lambda: core.install_tool(t, self.state, prog, old_copies=old))(t, prog)))
+        if n:
+            self._queue("__cleanup", lambda: core.remove_system_copies(old))
         return n
 
     def uninstall(self, tid):
@@ -89,9 +94,7 @@ class Api:
         s = next((x for x in core.status(self.catalog, self.state) if x["id"] == tid), None)
         if not s or not s.get("system_copy"):
             return False
-        return self._queue(tid, lambda: (core.remove_system_copy(s["system_copy"]) or [
-            "Стару копію з Program Files прибрано." if not os.path.exists(s["system_copy"])
-            else "Стару копію не прибрано — Windows не дав дозволу."]))
+        return self._queue(tid, lambda: core.remove_system_copy(s["system_copy"]))
 
     def open_item(self, path):
         if path and os.path.exists(path):

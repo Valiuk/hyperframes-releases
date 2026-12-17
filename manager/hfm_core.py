@@ -315,7 +315,7 @@ def safe_name(s):
     return re.sub(r'[<>:"/\\|?*]+', "_", s).strip() or "item"
 
 
-def install_tool(tool, state, progress=None, include_optional=False, cancel=None, run_setup=True):
+def install_tool(tool, state, progress=None, include_optional=False, cancel=None, run_setup=True, old_copies=None):
     """Встановити або оновити всі файли інструмента. Повертає список повідомлень."""
     P = paths()
     tmpdir = tempfile.mkdtemp(prefix="hfm_")
@@ -324,6 +324,7 @@ def install_tool(tool, state, progress=None, include_optional=False, cancel=None
     notes = []
     todo = [d for d in tool.get("downloads", []) if include_optional or not (d.get("install") or {}).get("optional")]
     cep_hits = scan_cep()
+    found_old = []
     try:
         for n, d in enumerate(todo):
             i = d.get("install") or {"kind": "files"}
@@ -342,7 +343,9 @@ def install_tool(tool, state, progress=None, include_optional=False, cancel=None
             if kind == "cep":
                 dest = os.path.join(P["cep_user"], i["folder"])
                 for h in cep_hits.get(i.get("bundle_id"), []):
-                    if not h["system"] and os.path.normcase(h["path"]) != os.path.normcase(dest):
+                    if h["system"]:
+                        found_old.append(h["path"])  # стара копія в Program Files — приберемо в кінці
+                    elif os.path.normcase(h["path"]) != os.path.normcase(dest):
                         _rmtree(h["path"])  # та сама панель, але в папці з іншою назвою
                 _rmtree(dest)
                 _extract(local, dest, i["src"])
@@ -400,6 +403,11 @@ def install_tool(tool, state, progress=None, include_optional=False, cancel=None
         st["installed_at"] = time.strftime("%Y-%m-%d %H:%M")
         state.data["tools"][tool["id"]] = st
         state.save()
+        if found_old:
+            if old_copies is not None:
+                old_copies.extend(found_old)  # «Оновити все»: один запит дозволу на всі панелі
+            else:
+                notes.extend(remove_system_copies(found_old))
         running = adobe_running()
         if running and any((d.get("install") or {}).get("kind") == "cep" for d in todo):
             notes.append("Перезапусти %s, щоб підхопилась нова версія панелі." % " і ".join(running))
@@ -441,16 +449,33 @@ def uninstall_tool(tool, state):
     return notes
 
 
-def remove_system_copy(path):
-    """Стара копія в Program Files — видалити з правами адміністратора (Windows спитає дозвіл)."""
+def remove_system_copies(paths_):
+    """Старі копії в Program Files — прибрати з правами адміністратора одним запитом.
+    Повертає повідомлення для користувача."""
+    roots = [os.path.normcase(os.path.abspath(r)) for r in paths()["cep_system"]]
+    todo = []
+    for p in dict.fromkeys(paths_):
+        n = os.path.normcase(os.path.abspath(p))
+        if any(n.startswith(r + os.sep) for r in roots) and os.path.isdir(p):
+            todo.append(p)
+    if not todo:
+        return []
     if not IS_WIN:
-        _rmtree(path)
-        return
-    norm = os.path.normcase(os.path.abspath(path))
-    if not any(norm.startswith(os.path.normcase(os.path.abspath(r))) for r in paths()["cep_system"]):
-        raise RuntimeError("Неочікуваний шлях")
-    ps = "Start-Process cmd -Verb RunAs -WindowStyle Hidden -Wait -ArgumentList '/c rmdir /s /q \"%s\"'" % path.replace("'", "''")
-    subprocess.run(["powershell", "-NoProfile", "-Command", ps], creationflags=0x08000000)
+        for p in todo:
+            _rmtree(p)
+    else:
+        cmd = " & ".join('rmdir /s /q "%s"' % p for p in todo)
+        ps = "Start-Process cmd -Verb RunAs -WindowStyle Hidden -Wait -ArgumentList '/c %s'" % cmd.replace("'", "''")
+        subprocess.run(["powershell", "-NoProfile", "-Command", ps], creationflags=0x08000000)
+    left = [p for p in todo if os.path.exists(p)]
+    if left:
+        return ["Не вдалося прибрати старі копії з Program Files (%d) — Windows не дав дозволу. "
+                "Це можна зробити пізніше в меню «⋯» біля панелі." % len(left)]
+    return ["Прибрано старі копії з Program Files: %d." % len(todo)]
+
+
+def remove_system_copy(path):
+    return remove_system_copies([path])
 
 
 # ---------------------------------------------------------------- самооновлення
