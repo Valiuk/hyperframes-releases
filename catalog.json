@@ -781,7 +781,7 @@
     {
      "label": "Завантажити",
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/propainter/HF-ProPainter-v1.1.1.zip",
-     "size": 26461,
+     "size": 26509,
      "install": {
       "kind": "cep",
       "src": "HF_ProPainter",
@@ -803,7 +803,7 @@
       {
        "label": "Завантажити",
        "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/propainter/HF-ProPainter-v1.1.1.zip",
-       "size": 26461
+       "size": 26509
       }
      ]
     },
