@@ -4,17 +4,17 @@
     "updated": "2026-12-17",
     "video_base": "https://valiuk.github.io/hyperframes-releases",
     "manager": {
-      "version": "1.0.2",
-      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2.exe",
-      "size": 16905914,
-      "notes": "Інструкції «Як користуватися» з карток сайту прямо в менеджері; перша версія для Mac.",
+      "version": "1.0.3",
+      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.3.exe",
+      "size": 16906420,
+      "notes": "Виправлено помилку «Failed to load Python DLL» після самооновлення.",
       "mac_arm64": {
-        "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2-mac-arm64.zip",
-        "size": 10774574
+        "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.3-mac-arm64.zip",
+        "size": 10775280
       },
       "mac_x64": {
-        "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2-mac-x64.zip",
-        "size": 11358909
+        "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.3-mac-x64.zip",
+        "size": 11359606
       }
     }
   },
@@ -28,6 +28,34 @@
       "warn": "Windows може показати «Windows захистила ваш ПК» — натисни «Докладніше» → «Виконати все одно». Поклади exe у постійну папку (наприклад, «Документи») і запускай звідти. На Mac: розпакуй архів, перетягни програму в «Програми»; якщо macOS не відкриває її, зайди в Системні параметри → Конфіденційність і безпека → «Все одно відкрити».",
       "link": "",
       "releases": [
+        {
+          "v": "1.0.3",
+          "date": "2026-12-17",
+          "notes": "Після самооновлення менеджер перезапускається без помилки «Failed to load Python DLL». Програми, які він відкриває (наприклад, YT Fragment), теж запускаються чисто. Якщо ця помилка з’явилася під час переходу на 1.0.3, просто запусти менеджер ще раз: оновлення вже встановлено.",
+          "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.3.exe",
+          "file": "Hyperframes-Manager-v1.0.3.exe",
+          "size": 16906420,
+          "files": [
+            {
+              "label": "Windows",
+              "file": "Hyperframes-Manager-v1.0.3.exe",
+              "size": 16906420,
+              "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.3.exe"
+            },
+            {
+              "label": "Mac (M1–M4)",
+              "file": "Hyperframes-Manager-v1.0.3-mac-arm64.zip",
+              "size": 10775280,
+              "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.3-mac-arm64.zip"
+            },
+            {
+              "label": "Mac (Intel)",
+              "file": "Hyperframes-Manager-v1.0.3-mac-x64.zip",
+              "size": 11359606,
+              "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.3-mac-x64.zip"
+            }
+          ]
+        },
         {
           "v": "1.0.2",
           "date": "2026-12-17",
