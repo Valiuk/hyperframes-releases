@@ -433,6 +433,27 @@
    "link": "",
    "releases": [
     {
+     "v": "1.1.2",
+     "date": "2026-12-17",
+     "notes": "Виправлено помилку «ffmpeg exited with code…» під час вирізання фрагментів з YouTube у версіях 1.1.0–1.1.1. Плагін не змінився: якщо вже стоїть 1.1.1, досить запустити встановлювач.",
+     "link": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.2/YT-Fragment-Setup-v1.1.2.exe",
+     "size": 171301001,
+     "files": [
+      {
+       "label": "Встановлювач для Windows",
+       "file": "YT-Fragment-Setup-v1.1.2.exe",
+       "size": 171301001,
+       "link": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.2/YT-Fragment-Setup-v1.1.2.exe"
+      },
+      {
+       "label": "Плагін AE + Premiere",
+       "file": "YT-Fragment-AE-v1.1.1.zip",
+       "size": 14010,
+       "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/yt-fragment/YT-Fragment-AE-v1.1.1.zip"
+      }
+     ]
+    },
+    {
      "v": "1.1.1",
      "date": "2026-12-17",
      "notes": "Коли програму відкрито з After Effects чи Premiere, файли зберігаються в теку «YT Fragment» поруч зі збереженим проєктом. Для цього оновлено й плагін: постав його галочкою у встановлювачі або окремим архівом.",
