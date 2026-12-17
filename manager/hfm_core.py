@@ -6,7 +6,22 @@
 """
 import json, os, re, shutil, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
 
-VERSION = "1.0.2"
+VERSION = "1.0.3"
+
+
+def _clean_pyinstaller_env():
+    """Програми, які запускає менеджер (його нова версія після самооновлення, YT Fragment тощо),
+    не повинні успадковувати службові змінні PyInstaller. Інакше новий exe вважає себе
+    дочірнім процесом старого і шукає python3xx.dll у вже видаленій папці _MEI…
+    («Failed to load Python DLL»)."""
+    for k in list(os.environ):
+        if k.startswith("_PYI_") or k in ("_MEIPASS2", "_PYIBoot_SPLASH"):
+            os.environ.pop(k, None)
+    os.environ["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+
+
+if getattr(sys, "frozen", False):
+    _clean_pyinstaller_env()
 CATALOG_URL = "https://raw.githubusercontent.com/Valiuk/hyperframes-releases/main/catalog.json"
 SITE_URL = "https://claude.ai/artifact/LkP7XP5o5kyAjJY2CzoPMj"
 UA = "HyperframesManager/" + VERSION
