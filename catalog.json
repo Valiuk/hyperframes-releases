@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "Hyperframes — інструменти",
- "updated": "2026-12-02",
+ "updated": "2026-12-17",
  "page": "https://claude.ai/artifact/LkP7XP5o5kyAjJY2CzoPMj",
  "tools": [
   {
@@ -719,29 +719,46 @@
    "name": "YT Fragment",
    "type": "app",
    "type_label": "Програма",
-   "description": "Вирізає фрагменти з YouTube: плеєр, таймлайн, маркери входу/виходу, Gemini розставляє маркери з тексту.",
+   "description": "Вирізає фрагменти з YouTube: плеєр, таймлайн, маркери входу/виходу, Gemini розставляє маркери з тексту, пошук облич і голосів. Плагін відкриває шар з AE чи Premiere у вікні на весь екран.",
    "hosts": [
     "After Effects",
     "Premiere Pro"
    ],
-   "version": "1.0.1",
-   "date": "2026-11-23",
-   "notes": "Плагін працює лише разом із програмою: скачай обидва архіви, розпакуй в одну папку й запусти install.bat — він поставить і панель, і програму.",
+   "version": "1.1.0",
+   "date": "2026-12-17",
+   "notes": "Тепер є встановлювач: скачай YT-Fragment-Setup і запусти — він поставить програму з ярликами, за бажанням і плагін для AE та Premiere; видалити можна через «Програми» у Windows. Програма стала легшою (171 МБ замість 282) і швидше відкривається. Обличчя й голоси можна шукати лише на виділених фрагментах (пункт «Виділені фрагменти» у «Де шукати») — проміжки не аналізуються, для Scribe це ще й економія. На таймлайні можна виділяти кілька фрагментів (Alt + рамка або Ctrl + клік) і видаляти їх клавішею Delete. Пошук облич краще розрізняє людей, а «Тільки соло» більше не прибирає все. Зразки голосу для клонування довші й чистіші, і можна зберегти репліки лише вибраного спікера. Інтерфейс простіший: рідкісні налаштування сховані в «Налаштування».",
    "installer": true,
-   "warning": "Плагін для AE і Premiere працює лише разом із програмою. Скачай обидва архіви, розпакуй в одну папку й запусти install.bat.",
+   "warning": "Плагін для AE і Premiere працює лише разом із програмою. Запусти встановлювач — він поставить програму, а за галочкою і плагін. Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» > «Виконати все одно».",
    "downloads": [
     {
-     "label": "Програма для Windows",
-     "url": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.0.0/YT.Fragment.zip",
-     "size": 296439909
+     "label": "Встановлювач для Windows",
+     "url": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.0/YT-Fragment-Setup-v1.1.0.exe",
+     "size": 171259442
     },
     {
      "label": "Плагін AE + Premiere",
-     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/yt-fragment/YT-Fragment-AE-v1.0.1.zip",
-     "size": 12890
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/yt-fragment/YT-Fragment-AE-v1.1.0.zip",
+     "size": 13792
     }
    ],
    "releases": [
+    {
+     "version": "1.1.0",
+     "date": "2026-12-17",
+     "notes": "Тепер є встановлювач: скачай YT-Fragment-Setup і запусти — він поставить програму з ярликами, за бажанням і плагін для AE та Premiere; видалити можна через «Програми» у Windows. Програма стала легшою (171 МБ замість 282) і швидше відкривається. Обличчя й голоси можна шукати лише на виділених фрагментах (пункт «Виділені фрагменти» у «Де шукати») — проміжки не аналізуються, для Scribe це ще й економія. На таймлайні можна виділяти кілька фрагментів (Alt + рамка або Ctrl + клік) і видаляти їх клавішею Delete. Пошук облич краще розрізняє людей, а «Тільки соло» більше не прибирає все. Зразки голосу для клонування довші й чистіші, і можна зберегти репліки лише вибраного спікера. Інтерфейс простіший: рідкісні налаштування сховані в «Налаштування».",
+     "downloads": [
+      {
+       "label": "Встановлювач для Windows",
+       "url": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.0/YT-Fragment-Setup-v1.1.0.exe",
+       "size": 171259442
+      },
+      {
+       "label": "Плагін AE + Premiere",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/yt-fragment/YT-Fragment-AE-v1.1.0.zip",
+       "size": 13792
+      }
+     ]
+    },
     {
      "version": "1.0.1",
      "date": "2026-11-23",
