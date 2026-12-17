@@ -1244,16 +1244,16 @@
     "After Effects",
     "Premiere Pro"
    ],
-   "version": "1.1.2",
+   "version": "1.1.3",
    "date": "2026-12-17",
-   "notes": "Виправлено помилку «ffmpeg exited with code…» під час вирізання фрагментів з YouTube у версіях 1.1.0–1.1.1. Плагін не змінився: якщо вже стоїть 1.1.1, досить запустити встановлювач.",
+   "notes": "Кнопка «Вхід у YouTube»: відео з віковим обмеженням і ті, де YouTube просить підтвердити, що ти не бот, тепер відкриваються. Програма бере cookies з браузера, де ти увійшов у YouTube (найнадійніше Firefox), або з файлу cookies.txt. Пароль вона не бачить. Коли YouTube вимагає входу, у журналі з'являється підказка, що робити.",
    "installer": true,
    "warning": "Плагін для AE і Premiere працює лише разом із програмою. Запусти встановлювач — він поставить програму, а за галочкою і плагін. Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» > «Виконати все одно».",
    "downloads": [
     {
      "label": "Встановлювач для Windows",
-     "url": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.2/YT-Fragment-Setup-v1.1.2.exe",
-     "size": 171301001,
+     "url": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.3/YT-Fragment-Setup-v1.1.3.exe",
+     "size": 171312954,
      "install": {
       "kind": "setup",
       "detect": "%LOCALAPPDATA%\\Programs\\YT Fragment\\YT Fragment.exe",
@@ -1279,6 +1279,23 @@
     }
    ],
    "releases": [
+    {
+     "version": "1.1.3",
+     "date": "2026-12-17",
+     "notes": "Кнопка «Вхід у YouTube»: відео з віковим обмеженням і ті, де YouTube просить підтвердити, що ти не бот, тепер відкриваються. Програма бере cookies з браузера, де ти увійшов у YouTube (найнадійніше Firefox), або з файлу cookies.txt. Пароль вона не бачить. Коли YouTube вимагає входу, у журналі з'являється підказка, що робити.",
+     "downloads": [
+      {
+       "label": "Встановлювач для Windows",
+       "url": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.3/YT-Fragment-Setup-v1.1.3.exe",
+       "size": 171312954
+      },
+      {
+       "label": "Плагін AE + Premiere",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/yt-fragment/YT-Fragment-AE-v1.1.1.zip",
+       "size": 14010
+      }
+     ]
+    },
     {
      "version": "1.1.2",
      "date": "2026-12-17",
