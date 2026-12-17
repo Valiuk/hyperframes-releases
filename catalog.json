@@ -4,10 +4,18 @@
  "updated": "2026-12-17",
  "page": "https://claude.ai/artifact/LkP7XP5o5kyAjJY2CzoPMj",
  "manager": {
-  "version": "1.0.1",
-  "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.1.exe",
-  "size": 15789603,
-  "notes": "сам перевіряє оновлення кожні 30 хв, поки вікно відкрите, і при поверненні у вікно"
+  "version": "1.0.2",
+  "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2.exe",
+  "size": 16905914,
+  "notes": "Інструкції «Як користуватися» з карток сайту прямо в менеджері; перша версія для Mac.",
+  "mac_arm64": {
+   "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2-mac-arm64.zip",
+   "size": 10774574
+  },
+  "mac_x64": {
+   "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2-mac-x64.zip",
+   "size": 11358909
+  }
  },
  "tools": [
   {
@@ -15,18 +23,40 @@
    "name": "Hyperframes Manager",
    "type": "app",
    "type_label": "Програма",
-   "description": "Програма для Windows, що ставить і оновлює всі плагіни й програми Hyperframes однією кнопкою: знаходить уже встановлене, «Оновити все», сповіщення про нові версії навіть коли вона закрита. Оновлює й сама себе.",
+   "description": "Програма для Windows і Mac, що ставить і оновлює всі плагіни й програми Hyperframes однією кнопкою: знаходить уже встановлене, «Оновити все», інструкції до кожного інструмента, сповіщення про нові версії навіть коли вона закрита. Оновлює й сама себе.",
    "hosts": [],
-   "version": "1.0.1",
+   "version": "1.0.2",
    "date": "2026-12-17",
-   "notes": "Сам перевіряє нові версії кожні 30 хв, поки вікно відкрите, і коли повертаєшся у вікно; показує, що саме оновилося.",
+   "notes": "Кнопка «Як користуватися»: ті самі інструкції й поради щодо моделей, що на сайті; після першого встановлення інструмента інструкція відкривається сама. Пошук шукає й по інструкціях. Перша версія для Mac (Apple Silicon і Intel).",
    "installer": false,
-   "warning": "Windows може показати «Windows захистила ваш ПК» — натисни «Докладніше» → «Виконати все одно». Поклади exe у постійну папку (наприклад, «Документи») і запускай звідти.",
+   "warning": "Windows може показати «Windows захистила ваш ПК» — натисни «Докладніше» → «Виконати все одно». Поклади exe у постійну папку (наприклад, «Документи») і запускай звідти. На Mac: розпакуй архів, перетягни програму в «Програми»; якщо macOS не відкриває її, зайди в Системні параметри → Конфіденційність і безпека → «Все одно відкрити».",
    "downloads": [
     {
-     "label": "Завантажити",
-     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.1.exe",
-     "size": 15789603,
+     "label": "Windows",
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2.exe",
+     "size": 16905914,
+     "install": {
+      "kind": "self",
+      "platforms": [
+       "none"
+      ]
+     }
+    },
+    {
+     "label": "Mac (M1–M4)",
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2-mac-arm64.zip",
+     "size": 10774574,
+     "install": {
+      "kind": "self",
+      "platforms": [
+       "none"
+      ]
+     }
+    },
+    {
+     "label": "Mac (Intel)",
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2-mac-x64.zip",
+     "size": 11358909,
      "install": {
       "kind": "self",
       "platforms": [
@@ -36,6 +66,28 @@
     }
    ],
    "releases": [
+    {
+     "version": "1.0.2",
+     "date": "2026-12-17",
+     "notes": "Кнопка «Як користуватися»: ті самі інструкції й поради щодо моделей, що на сайті; після першого встановлення інструмента інструкція відкривається сама. Пошук шукає й по інструкціях. Перша версія для Mac (Apple Silicon і Intel).",
+     "downloads": [
+      {
+       "label": "Windows",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2.exe",
+       "size": 16905914
+      },
+      {
+       "label": "Mac (M1–M4)",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2-mac-arm64.zip",
+       "size": 10774574
+      },
+      {
+       "label": "Mac (Intel)",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.2-mac-x64.zip",
+       "size": 11358909
+      }
+     ]
+    },
     {
      "version": "1.0.1",
      "date": "2026-12-17",
