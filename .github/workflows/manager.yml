@@ -1,0 +1,74 @@
+# Збирає Hyperframes Manager для Windows і macOS і викладає реліз.
+# Запуск: пуш тегу manager-v<версія> (наприклад manager-v1.0.0) або вручну (Actions → Run workflow).
+name: Build Hyperframes Manager
+
+on:
+  push:
+    tags: ["manager-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+          - os: macos-15          # Apple Silicon
+            name: mac-arm64
+          - os: macos-15-intel    # Intel
+            name: mac-x64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build (Windows)
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          python -m pip install -U pywebview pyinstaller pywin32
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name "Hyperframes-Manager" `
+            --icon icon.ico --add-data "ui.html;." --add-data "icon.png;." `
+            --hidden-import hfm_core --hidden-import win32com.propsys --hidden-import win32com.shell app.py
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item dist/Hyperframes-Manager.exe out/Hyperframes-Manager.exe
+
+      - name: Build (macOS)
+        if: matrix.name != 'windows'
+        run: |
+          ./build_mac.sh
+          mkdir -p out
+          ditto -c -k --keepParent "dist/Hyperframes Manager.app" "out/Hyperframes-Manager-${{ matrix.name }}.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: manager/out/*
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/manager-v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la out
+          gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" \
+            --title "Hyperframes Manager ${GITHUB_REF_NAME#manager-v}" \
+            --notes "Hyperframes Manager для Windows і macOS. Windows: Hyperframes-Manager.exe. Mac з Apple Silicon (M1–M4): mac-arm64. Mac з Intel: mac-x64."

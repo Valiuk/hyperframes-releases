@@ -7,7 +7,7 @@
 :root{--bg:#131418;--panel:#1c1d22;--panel2:#22232a;--line:#2c2d34;--ink:#ececea;--mute:#9a9ba3;--cti:#2d8ceb;--ok:#3fbf7f;--warn:#ff6b6b;--upd:#e3a23c}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 body{display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:16px;padding:18px 24px 14px;border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px}
@@ -137,6 +137,7 @@ const api=()=>window.pywebview.api;
 
 function toast(msgs,err){const box=$('toast');for(const m of msgs){const d=document.createElement('div');if(err)d.className='err';d.textContent=m;box.append(d);setTimeout(()=>d.remove(),err?12000:8000)}}
 function match(t){
+  if(t.status==='unsupported')return false;
   if(filter==='mine'&&t.status==='none')return false;
   if(filter==='upd'&&!(t.status==='update'||t.status==='partial'))return false;
   if(ORDER[filter]!==undefined&&t.type!==filter)return false;
@@ -166,7 +167,7 @@ function menu(t,opens){
   for(const c of t.comps.filter(c=>c.optional))m+=`<button data-a="optional" data-id="${t.id}">Завантажити ${esc(c.label)} · ${sz(c.size)}</button>`;
   if(t.status!=='none'){
     m+=`<button data-a="install" data-id="${t.id}">Перевстановити</button>`;
-    if(t.system_copy)m+=`<button data-a="system" data-id="${t.id}">Прибрати стару копію з Program Files</button>`;
+    if(t.system_copy)m+=`<button data-a="system" data-id="${t.id}">Прибрати стару копію з ${esc(D.sys_place||'Program Files')}</button>`;
     m+=`<button class="danger" data-a="uninstall" data-id="${t.id}">Видалити</button>`;
   }
   return `<div class="menu">${m}</div>`;
@@ -215,15 +216,17 @@ function render(){
   $('list').innerHTML=h||'<div class="empty" style="grid-column:1/-1">Нічого не знайдено.</div>';
   $('vList').setAttribute('aria-pressed',view==='list');$('vGrid').setAttribute('aria-pressed',view==='grid');
   const nu=D.tools.filter(t=>t.status==='update'||t.status==='partial').length;
-  const ni=D.tools.filter(t=>t.status!=='none').length;
-  $('count').innerHTML=nu?`Оновлень: <b>${nu}</b>`:`Встановлено: ${ni} з ${D.tools.length}`;
+  const ni=D.tools.filter(t=>t.status!=='none'&&t.status!=='unsupported').length;
+  $('count').innerHTML=nu?`Оновлень: <b>${nu}</b>`:`Встановлено: ${ni} з ${D.tools.filter(t=>t.status!=='unsupported').length}`;
   $('updAll').hidden=!nu;$('updAll').textContent=nu>1?`Оновити все (${nu})`:'Оновити';
   let b='';
   if(D.manager_update)b+=`<div class="banner blue"><span>Вийшов Hyperframes Manager <b>${esc(D.manager_update.version)}</b>${D.manager_update.notes?' — '+esc(D.manager_update.notes):''}</span><button class="pri" data-a="self">Оновити менеджер</button></div>`;
   if(prog.__manager)b+=`<div class="banner"><span>${esc(prog.__manager.text)} · ${Math.round(prog.__manager.x*100)}%</span></div>`;
   if(D.offline)b+='<div class="banner red"><span>Немає зв’язку з GitHub — показую останній збережений каталог.</span></div>';
   const sys=D.tools.filter(t=>t.system_copy&&t.status!=='none').length;
-  if(sys)b+=`<div class="banner"><span>Панелі зі старою копією в Program Files: ${sys}. Під час оновлення менеджер прибере її сам (Windows попросить дозвіл), або зараз — у меню «⋯» біля панелі.</span></div>`;
+  if(sys)b+=`<div class="banner"><span>Панелі зі старою копією в ${esc(D.sys_place||'Program Files')}: ${sys}. Під час оновлення менеджер прибере її сам (система попросить дозвіл), або зараз — у меню «⋯» біля панелі.</span></div>`;
+  const uns=D.tools.filter(t=>t.status==='unsupported').length;
+  if(uns&&D.platform==='mac')b+=`<div class="banner"><span>Ще ${uns} інструментів працюють лише на Windows — їх тут не показано.</span></div>`;
   $('banners').innerHTML=b;
   $('ver').textContent='v'+D.version;
   $('upd').textContent=D.updated?`Каталог оновлено ${new Date(D.updated).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}`:'';
@@ -264,12 +267,12 @@ $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render
 $('reload').onclick=()=>load(true);
 function syncSettings(){const p=D.prefs||{};$('nOn').checked=p.notify!==false;$('nHours').value=String(p.notify_hours||3);
   const can=D.can_notify;$('nOn').disabled=$('nHours').disabled=$('nTest').disabled=!can;$('nHours').disabled=!can||p.notify===false;
-  $('nNote').textContent=can?(p.notify===false?'Сповіщення вимкнено. Оновлення видно лише тут, у менеджері.':'Клік по сповіщенню відкриває менеджер.'):'Сповіщення працюють у зібраній програмі (.exe).'}
+  $('nNote').textContent=can?(p.notify===false?'Сповіщення вимкнено. Оновлення видно лише тут, у менеджері.':'Клік по сповіщенню відкриває менеджер.'):'Сповіщення працюють у зібраній програмі.'}
 $('setBtn').onclick=e=>{e.stopPropagation();const s=$('settings');s.hidden=!s.hidden;if(!s.hidden)syncSettings()};
 $('settings').addEventListener('click',e=>e.stopPropagation());
 $('nOn').onchange=async e=>{D.prefs=Object.assign(D.prefs||{},{notify:e.target.checked});await api().set_pref('notify',e.target.checked);syncSettings()};
 $('nHours').onchange=async e=>{D.prefs=Object.assign(D.prefs||{},{notify_hours:+e.target.value});await api().set_pref('notify_hours',+e.target.value)};
-$('nTest').onclick=()=>{api().test_notify();toast(['Тестове сповіщення надіслано — глянь у правий нижній кут екрана.'])};
+$('nTest').onclick=()=>{api().test_notify();toast([D.platform==='mac'?'Тестове сповіщення надіслано — глянь у правий верхній кут екрана.':'Тестове сповіщення надіслано — глянь у правий нижній кут екрана.'])};
 document.addEventListener('click',()=>{$('settings').hidden=true});
 const setView=v=>{view=v;render();try{api().set_pref('view',v)}catch(e){}};
 $('vList').onclick=()=>setView('list');$('vGrid').onclick=()=>setView('grid');

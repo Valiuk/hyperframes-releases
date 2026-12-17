@@ -597,7 +597,10 @@
     "pr"
    ],
    "warn": "Плагін для AE і Premiere працює лише разом із програмою. Запусти встановлювач — він поставить програму, а за галочкою і плагін. Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» > «Виконати все одно».",
-   "app_path": "%LOCALAPPDATA%\\Programs\\YT Fragment\\YT Fragment.exe"
+   "app_path": "%LOCALAPPDATA%\\Programs\\YT Fragment\\YT Fragment.exe",
+   "platforms": [
+    "win"
+   ]
   },
   {
    "id": "hf-upscale",

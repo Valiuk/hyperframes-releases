@@ -66,7 +66,8 @@ class Api:
             "tools": core.status(self.catalog, self.state), "busy": sorted(self.busy),
             "manager_update": upd, "adobe": core.adobe_running(),
             "prefs": dict({"notify": True, "notify_hours": 3}, **self.state.data.get("prefs", {})),
-            "can_notify": core.IS_WIN and bool(core.exe_path()),
+            "can_notify": (core.IS_WIN or core.IS_MAC) and bool(core.exe_path()),
+            "platform": core.PLATFORM, "sys_place": core.SYS_PLACE,
         }
 
     def set_pref(self, key, value):

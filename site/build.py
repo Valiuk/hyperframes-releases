@@ -19,7 +19,24 @@ def dl_of(r):
 # ---- Як встановлювати кожен файл (для Hyperframes Manager) ----
 import zipfile as _zf, os as _os, re as _re
 _CEP_DST=_re.compile(r'CEP\\extensions\\([^"\\%]+)"')
+def _plats(t,m,names=()):
+    """На яких системах працює файл: ручне поле platforms у інструмента або за вмістом архіву."""
+    if t.get('platforms'): return t['platforms']
+    if m.get('kind') in ('app','setup'): return ['win']
+    low=[x.lower() for x in names]
+    if any(x.endswith(('.exe','.dll')) for x in low): return ['win']
+    bats=[x for x in low if x.endswith('.bat') and x.count('/')>0 and not x.endswith('/install.bat')]
+    if bats and not any(x.endswith('.sh') for x in low): return ['win']
+    return ['win','mac']
 def install_meta(url,t,size):
+    m=_install_meta(url,t,size)
+    names=[]
+    if '/raw/main/' in url and url.endswith('.zip'):
+        f='../'+url.split('/raw/main/',1)[1]
+        if _os.path.exists(f): names=_zf.ZipFile(f).namelist()
+    m['platforms']=_plats(t,m,names)
+    return m
+def _install_meta(url,t,size):
     m={}
     name=url.rsplit('/',1)[-1]
     if '/raw/main/' in url:

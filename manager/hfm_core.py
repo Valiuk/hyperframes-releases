@@ -11,6 +11,9 @@ CATALOG_URL = "https://raw.githubusercontent.com/Valiuk/hyperframes-releases/mai
 SITE_URL = "https://claude.ai/artifact/LkP7XP5o5kyAjJY2CzoPMj"
 UA = "HyperframesManager/" + VERSION
 IS_WIN = sys.platform == "win32"
+IS_MAC = sys.platform == "darwin"
+PLATFORM = "mac" if IS_MAC else "win"  # Linux лише для тестів — поводиться як Windows
+SYS_PLACE = "/Library" if IS_MAC else "Program Files"
 
 
 # ---------------------------------------------------------------- шляхи
@@ -37,6 +40,20 @@ def _documents_dir(home):
 
 def paths():
     home = os.path.expanduser("~")
+    if IS_MAC and not os.environ.get("HFM_FAKE_ROOT"):
+        sup = os.path.join(home, "Library", "Application Support")
+        return {
+            "cep_user": os.path.join(sup, "Adobe", "CEP", "extensions"),
+            "cep_system": ["/Library/Application Support/Adobe/CEP/extensions"],
+            "data": os.path.join(sup, "Hyperframes", "Manager"),
+            "apps": os.path.join(home, "Applications", "Hyperframes"),
+            "web": os.path.join(sup, "Hyperframes", "Tools"),
+            "chrome": os.path.join(sup, "Hyperframes", "Chrome"),
+            "files": os.path.join(home, "Documents", "Hyperframes"),
+            "startmenu": None,
+            "local": sup,
+            "appdata": sup,
+        }
     appdata = _env("APPDATA", os.path.join(home, "AppData", "Roaming"))
     local = _env("LOCALAPPDATA", os.path.join(home, "AppData", "Local"))
     pf86 = _env("ProgramFiles(x86)", r"C:\Program Files (x86)")
@@ -118,6 +135,10 @@ def fetch_catalog():
             return json.load(f), True
 
 
+def for_this_os(d):
+    return PLATFORM in ((d.get("install") or {}).get("platforms") or ["win", "mac"])
+
+
 def comp_key(d):
     i = d.get("install") or {}
     return "%s:%s" % (i.get("kind", "files"), i.get("folder") or i.get("src") or d.get("label") or d["url"].rsplit("/", 1)[-1])
@@ -159,7 +180,8 @@ def status(catalog, state):
     for t in catalog.get("tools", []):
         st = state.tool(t["id"]) or {}
         comps = []
-        for d in t.get("downloads", []):
+        mine = [d for d in t.get("downloads", []) if for_this_os(d)]
+        for d in mine:
             i = d.get("install") or {"kind": "files"}
             k = comp_key(d)
             rec = (st.get("comps") or {}).get(k)
@@ -189,7 +211,9 @@ def status(catalog, state):
         req = [c for c in comps if not c["optional"]]
         have = [c for c in req if c["installed"]]
         cur = st.get("version")
-        if not have:
+        if not mine:
+            s = "unsupported"
+        elif not have:
             s = "none"
         elif len(have) < len(req):
             s = "partial"
@@ -263,6 +287,10 @@ def _extract(zpath, dest, sub=None):
 
 
 def enable_unsigned_cep():
+    if IS_MAC:
+        for v in range(9, 15):
+            subprocess.run(["defaults", "write", "com.adobe.CSXS.%d" % v, "PlayerDebugMode", "1"], capture_output=True)
+        return
     if not IS_WIN:
         return
     import winreg
@@ -273,6 +301,12 @@ def enable_unsigned_cep():
 
 
 def adobe_running():
+    if IS_MAC:
+        names = []
+        for proc, nice in (("After Effects", "After Effects"), ("Adobe Premiere Pro", "Premiere Pro")):
+            if subprocess.run(["pgrep", "-f", proc], capture_output=True).returncode == 0:
+                names.append(nice)
+        return names
     if not IS_WIN:
         return []
     try:
@@ -289,7 +323,7 @@ def adobe_running():
 
 
 def make_shortcut(target, name):
-    if not IS_WIN:
+    if not IS_WIN or not paths().get("startmenu"):
         return None
     folder = paths()["startmenu"]
     os.makedirs(folder, exist_ok=True)
@@ -322,7 +356,10 @@ def install_tool(tool, state, progress=None, include_optional=False, cancel=None
     st = state.tool(tool["id"]) or {"comps": {}}
     st.setdefault("comps", {})
     notes = []
-    todo = [d for d in tool.get("downloads", []) if include_optional or not (d.get("install") or {}).get("optional")]
+    todo = [d for d in tool.get("downloads", []) if for_this_os(d)
+            and (include_optional or not (d.get("install") or {}).get("optional"))]
+    if not todo:
+        raise RuntimeError("Цей інструмент не працює на цій системі.")
     cep_hits = scan_cep()
     found_old = []
     try:
@@ -429,8 +466,8 @@ def uninstall_tool(tool, state):
                 if not h["system"]:
                     _rmtree(h["path"])
                 else:
-                    notes.append("Лишилась стара копія в Program Files — її можна прибрати в меню «⋯» "
-                                 "(Windows попросить дозвіл адміністратора).")
+                    notes.append("Лишилась стара копія в %s — її можна прибрати в меню «⋯» "
+                                 "(система попросить дозвіл адміністратора)." % SYS_PLACE)
         elif i.get("kind") == "setup":
             notes.append("Програму «%s» видали через «Параметри Windows → Програми»." % tool["name"])
         elif rec.get("path") and rec["kind"] != "setup":
@@ -460,7 +497,11 @@ def remove_system_copies(paths_):
             todo.append(p)
     if not todo:
         return []
-    if not IS_WIN:
+    if IS_MAC:
+        cmd = " ; ".join("rm -rf '%s'" % p.replace("'", "'\\''") for p in todo)
+        script = 'do shell script "%s" with administrator privileges' % cmd.replace("\\", "\\\\").replace('"', '\\"')
+        subprocess.run(["osascript", "-e", script], capture_output=True)
+    elif not IS_WIN:
         for p in todo:
             _rmtree(p)
     else:
@@ -469,9 +510,9 @@ def remove_system_copies(paths_):
         subprocess.run(["powershell", "-NoProfile", "-Command", ps], creationflags=0x08000000)
     left = [p for p in todo if os.path.exists(p)]
     if left:
-        return ["Не вдалося прибрати старі копії з Program Files (%d) — Windows не дав дозволу. "
-                "Це можна зробити пізніше в меню «⋯» біля панелі." % len(left)]
-    return ["Прибрано старі копії з Program Files: %d." % len(todo)]
+        return ["Не вдалося прибрати старі копії з %s (%d) — система не дала дозволу. "
+                "Це можна зробити пізніше в меню «⋯» біля панелі." % (SYS_PLACE, len(left))]
+    return ["Прибрано старі копії з %s: %d." % (SYS_PLACE, len(todo))]
 
 
 def remove_system_copy(path):
@@ -480,16 +521,33 @@ def remove_system_copy(path):
 
 # ---------------------------------------------------------------- самооновлення
 def manager_update(catalog):
+    """Нова версія менеджера для цієї системи: {version, url, size, notes} або None."""
     m = catalog.get("manager") or {}
-    if m.get("version") and newer(m["version"], VERSION) and str(m.get("url", "")).startswith("https://github.com/"):
-        return m
-    return None
+    if not m.get("version") or not newer(m["version"], VERSION):
+        return None
+    if IS_MAC:
+        import platform
+        f = m.get("mac_arm64" if platform.machine() == "arm64" else "mac_x64") or {}
+    else:
+        f = {"url": m.get("url"), "size": m.get("size")}
+    if not str(f.get("url", "")).startswith("https://github.com/"):
+        return None
+    return {"version": m["version"], "notes": m.get("notes", ""), "url": f["url"], "size": f.get("size")}
+
+
+def app_bundle():
+    """Шлях до «Hyperframes Manager.app» (на Mac), якщо запущено зі зібраної програми."""
+    exe = sys.executable
+    b = os.path.dirname(os.path.dirname(os.path.dirname(exe)))
+    return b if b.endswith(".app") else None
 
 
 def apply_self_update(info, progress=None):
     """Завантажити новий exe поруч і замінити поточний після закриття."""
     if not getattr(sys, "frozen", False):
         raise RuntimeError("Самооновлення працює лише у зібраному .exe")
+    if IS_MAC:
+        return _self_update_mac(info, progress)
     cur = sys.executable
     new = cur + ".new"
     download(info["url"], new, info.get("size"), (lambda x: progress(x, "Завантажую нову версію менеджера")) if progress else None)
@@ -499,6 +557,26 @@ def apply_self_update(info, progress=None):
                 'move /y "%s" "%s" >nul 2>&1\r\nif errorlevel 1 (set /a N+=1 & if %%N%% lss 30 goto wait)\r\n'
                 'start "" "%s"\r\ndel "%%~f0"\r\n' % (new, cur, cur))
     subprocess.Popen(["cmd", "/c", bat], creationflags=0x08000000 | 0x00000008)
+
+
+def _self_update_mac(info, progress=None):
+    app = app_bundle()
+    if not app:
+        raise RuntimeError("Не знайдено Hyperframes Manager.app")
+    tmp = tempfile.mkdtemp(prefix="hfm_upd_")
+    z = os.path.join(tmp, "new.zip")
+    download(info["url"], z, info.get("size"), (lambda x: progress(x, "Завантажую нову версію менеджера")) if progress else None)
+    subprocess.run(["ditto", "-x", "-k", z, tmp], check=True)  # ditto зберігає права й симлінки .app
+    new = next((os.path.join(tmp, n) for n in os.listdir(tmp) if n.endswith(".app")), None)
+    if not new:
+        raise RuntimeError("В архіві оновлення немає .app")
+    sh = os.path.join(tmp, "update.sh")
+    with open(sh, "w") as f:
+        f.write('#!/bin/sh\nwhile kill -0 %d 2>/dev/null; do sleep 1; done\n'
+                'rm -rf "%s" && mv "%s" "%s" && xattr -dr com.apple.quarantine "%s" 2>/dev/null\n'
+                'open "%s"\n' % (os.getpid(), app, new, app, app, app))
+    os.chmod(sh, 0o755)
+    subprocess.Popen(["/bin/sh", sh], start_new_session=True)
 
 
 # ---------------------------------------------------------------- сповіщення
@@ -518,6 +596,8 @@ def exe_path():
 def register_app(icon_png=None):
     """Реєструє менеджер для сповіщень Windows і посилання hfmanager:// (без прав адміністратора)."""
     exe = exe_path()
+    if IS_MAC:
+        return bool(exe)
     if not IS_WIN or not exe:
         return False
     import winreg
@@ -562,9 +642,34 @@ def start_menu_shortcut(exe):
 POWERSHELL_AUMID = "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe"
 
 
+MAC_AGENT = os.path.expanduser("~/Library/LaunchAgents/com.hyperframes.manager.check.plist")
+
+
+def _set_schedule_mac(enabled, hours, exe):
+    uid = os.getuid()
+    subprocess.run(["launchctl", "bootout", "gui/%d" % uid, MAC_AGENT], capture_output=True)
+    if not enabled:
+        if os.path.exists(MAC_AGENT):
+            os.remove(MAC_AGENT)
+        return True
+    from xml.sax.saxutils import escape
+    os.makedirs(os.path.dirname(MAC_AGENT), exist_ok=True)
+    with open(MAC_AGENT, "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" '
+                '"http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict>'
+                '<key>Label</key><string>com.hyperframes.manager.check</string>'
+                '<key>ProgramArguments</key><array><string>%s</string><string>--check</string></array>'
+                '<key>StartInterval</key><integer>%d</integer><key>RunAtLoad</key><false/>'
+                '</dict></plist>\n' % (escape(exe), hours * 3600))
+    r = subprocess.run(["launchctl", "bootstrap", "gui/%d" % uid, MAC_AGENT], capture_output=True)
+    return r.returncode == 0 or os.path.exists(MAC_AGENT)
+
+
 def set_schedule(enabled, hours=3):
-    """Завдання в Планувальнику Windows: запускати перевірку оновлень раз на N годин."""
+    """Завдання в Планувальнику Windows (на Mac — launchd): перевіряти оновлення раз на N годин."""
     exe = exe_path()
+    if IS_MAC and exe:
+        return _set_schedule_mac(enabled, max(1, min(24, int(hours or 3))), exe)
     if not IS_WIN or not exe:
         return False
     if not enabled:
@@ -577,12 +682,19 @@ def set_schedule(enabled, hours=3):
 
 
 def schedule_exists():
+    if IS_MAC:
+        return os.path.exists(MAC_AGENT)
     if not IS_WIN:
         return False
     return _hidden(["schtasks", "/Query", "/TN", TASK]).returncode == 0
 
 
 def toast(title, body, launch="hfmanager://open"):
+    if IS_MAC:
+        esc = lambda x: x.replace("\\", "\\\\").replace('"', '\\"')
+        subprocess.run(["osascript", "-e", 'display notification "%s" with title "%s" sound name "Glass"'
+                        % (esc(body), esc(title))], capture_output=True)
+        return
     if not IS_WIN:
         print("[toast]", title, "—", body)
         return

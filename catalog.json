@@ -28,7 +28,11 @@
       "src": "com.ivan.aekit",
       "folder": "com.ivan.aekit",
       "bundle_id": "com.ivan.aekit",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -71,7 +75,11 @@
       "src": "com.hyperframes.aesync",
       "folder": "com.hyperframes.aesync",
       "bundle_id": "com.hyperframes.aesync",
-      "bundle_version": "1.3.2"
+      "bundle_version": "1.3.2",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -150,7 +158,11 @@
       "src": "ae-transcribe",
       "folder": "ae-transcribe",
       "bundle_id": "com.hyperframes.aetranscribe",
-      "bundle_version": "1.2.0"
+      "bundle_version": "1.2.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -217,7 +229,11 @@
       "src": "CurrencyFiddler",
       "folder": "CurrencyFiddler",
       "bundle_id": "com.hyperframes.currencyfiddler",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -260,7 +276,11 @@
       "src": "com.hyperframes.smartrename",
       "folder": "com.hyperframes.smartrename",
       "bundle_id": "com.hyperframes.smartrename",
-      "bundle_version": "1.1.1"
+      "bundle_version": "1.1.1",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -303,7 +323,11 @@
       "src": "hf-elastic",
       "folder": "hf-elastic",
       "bundle_id": "com.hyperframes.elastic",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -346,7 +370,11 @@
       "src": "com.hyperframes.library",
       "folder": "com.hyperframes.library",
       "bundle_id": "com.hyperframes.library",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -389,7 +417,11 @@
       "src": "com.hyperframes.spineexport",
       "folder": "com.hyperframes.spineexport",
       "bundle_id": "com.hyperframes.spineexport",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -432,7 +464,11 @@
       "src": "HF_ScreenFit",
       "folder": "HF_ScreenFit",
       "bundle_id": "com.hyperframes.screenfit",
-      "bundle_version": "0.4.1"
+      "bundle_version": "0.4.1",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -487,7 +523,11 @@
       "src": "HF_SplitScreen",
       "folder": "HF_SplitScreen",
       "bundle_id": "com.hyperframes.splitscreen",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -530,7 +570,10 @@
       "src": "HFUpscale",
       "folder": "HFUpscale",
       "bundle_id": "com.hyperframes.upscale",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win"
+      ]
      }
     }
    ],
@@ -573,7 +616,11 @@
       "src": "com.hyperframes.aeagent",
       "folder": "com.hyperframes.aeagent",
       "bundle_id": "com.hyperframes.aeagent",
-      "bundle_version": "1.0.1"
+      "bundle_version": "1.0.1",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -617,7 +664,11 @@
       "src": "com.hyperframes.iyospaces",
       "folder": "com.hyperframes.iyospaces",
       "bundle_id": "com.hyperframes.iyospaces",
-      "bundle_version": "1.4.1"
+      "bundle_version": "1.4.1",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     },
     {
@@ -626,7 +677,11 @@
      "size": 62029,
      "install": {
       "kind": "chrome",
-      "src": "iyo-bridge-chrome"
+      "src": "iyo-bridge-chrome",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -686,7 +741,10 @@
       "src": "HF_ProPainter",
       "folder": "HF_ProPainter",
       "bundle_id": "com.hyperframes.propainter",
-      "bundle_version": "1.1.0"
+      "bundle_version": "1.1.0",
+      "platforms": [
+       "win"
+      ]
      }
     }
    ],
@@ -741,7 +799,11 @@
       "src": "com.hyperframes.textstyles",
       "folder": "com.hyperframes.textstyles",
       "bundle_id": "com.hyperframes.textstyles",
-      "bundle_version": "0.17.3"
+      "bundle_version": "0.17.3",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -808,7 +870,11 @@
       "src": "HF_RemoveBG",
       "folder": "HF_RemoveBG",
       "bundle_id": "com.hyperframes.removebg",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -851,7 +917,11 @@
       "src": "FaceCut",
       "folder": "FaceCut",
       "bundle_id": "com.hyperframes.facecut",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -895,7 +965,11 @@
       "src": "SpeakerSplit",
       "folder": "com.hyperframes.speakersplit",
       "bundle_id": "com.hyperframes.speakersplit",
-      "bundle_version": "2.0.0"
+      "bundle_version": "2.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -936,7 +1010,10 @@
      "size": 171301001,
      "install": {
       "kind": "setup",
-      "detect": "%LOCALAPPDATA%\\Programs\\YT Fragment\\YT Fragment.exe"
+      "detect": "%LOCALAPPDATA%\\Programs\\YT Fragment\\YT Fragment.exe",
+      "platforms": [
+       "win"
+      ]
      }
     },
     {
@@ -948,7 +1025,10 @@
       "src": "YTFragment",
       "folder": "YTFragment",
       "bundle_id": "com.hyperframes.ytfragment",
-      "bundle_version": "1.1.1"
+      "bundle_version": "1.1.1",
+      "platforms": [
+       "win"
+      ]
      }
     }
    ],
@@ -1059,7 +1139,10 @@
      "size": 45311150,
      "install": {
       "kind": "app",
-      "run": "VideoCompressor.exe"
+      "run": "VideoCompressor.exe",
+      "platforms": [
+       "win"
+      ]
      }
     }
    ],
@@ -1097,7 +1180,11 @@
      "size": 37866,
      "install": {
       "kind": "web",
-      "open": "nyshporka.html"
+      "open": "nyshporka.html",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1147,7 +1234,11 @@
      "size": 1055493,
      "install": {
       "kind": "web",
-      "open": "telegram_chat_mockup.html"
+      "open": "telegram_chat_mockup.html",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     },
     {
@@ -1156,7 +1247,11 @@
      "size": 45973,
      "install": {
       "kind": "web",
-      "open": "instagram_comments_mockup.html"
+      "open": "instagram_comments_mockup.html",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     },
     {
@@ -1165,7 +1260,11 @@
      "size": 46061,
      "install": {
       "kind": "web",
-      "open": "facebook_comments_mockup.html"
+      "open": "facebook_comments_mockup.html",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1218,7 +1317,11 @@
       "src": "com.hyperframes.geminitranslate",
       "folder": "com.hyperframes.geminitranslate",
       "bundle_id": "com.hyperframes.geminitranslate",
-      "bundle_version": "1.0.0"
+      "bundle_version": "1.0.0",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1257,7 +1360,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/extract-layers/ExtractLayers-v1.0.0.zip",
      "size": 3337,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1297,7 +1404,11 @@
      "size": 1232076744,
      "install": {
       "kind": "files",
-      "optional": true
+      "optional": true,
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     },
     {
@@ -1305,7 +1416,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/phone-slot-spin/HF-Phone-Slot-Spin-Scripts-v1.0.0.zip",
      "size": 20174,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1349,7 +1464,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-spin-plan/HF-Spin-Plan-v1.1.0.zip",
      "size": 863033,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1388,7 +1507,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-coin-strike/HF-Slot-CoinStrike-v1.1.0.zip",
      "size": 16749328,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1427,7 +1550,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-pink-joker/HF-Slot-PinkJoker-v1.1.0.zip",
      "size": 17183776,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1466,7 +1593,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-coin-volcano/HF-Slot-CoinVolcano-v1.1.0.zip",
      "size": 19326538,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1505,7 +1636,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-burning-hot-40/HF-Slot-BurningHot40-v1.1.0.zip",
      "size": 3040606,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1544,7 +1679,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-book-of-ra/HF-Slot-BookOfRa-v1.1.0.zip",
      "size": 5673743,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1583,7 +1722,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-fortune-garuda-500/HF-Slot-FortuneGaruda500-v1.1.0.zip",
      "size": 2953390,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1622,7 +1765,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-fortune-tiger/HF-Slot-FortuneTiger-v1.1.0.zip",
      "size": 2830910,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1661,7 +1808,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-mystic-fortune/HF-Slot-MysticFortune-v1.1.0.zip",
      "size": 1592407,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1700,7 +1851,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-shining-crown/HF-Slot-ShiningCrown-v1.1.0.zip",
      "size": 2309046,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1739,7 +1894,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-double-bubble/HF-Slot-DoubleBubble-v1.1.0.zip",
      "size": 1645100,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1778,7 +1937,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-sun-of-egypt/HF-Slot-SunOfEgypt-v1.1.0.zip",
      "size": 3000374,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1817,7 +1980,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-big-bass-bonanza/HF-Slot-BigBassBonanza-v1.1.0.zip",
      "size": 6087676,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1856,7 +2023,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-buffalo-king/HF-Slot-BuffaloKing-v1.1.0.zip",
      "size": 8973154,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1895,7 +2066,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-cowboy-coins/HF-Slot-CowboyCoins-v1.1.0.zip",
      "size": 13863989,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1934,7 +2109,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-da-vincis-treasure/HF-Slot-DaVincisTreasure-v1.1.0.zip",
      "size": 13269119,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -1973,7 +2152,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-fire-stampede/HF-Slot-FireStampede-v1.1.0.zip",
      "size": 9963641,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2012,7 +2195,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-gates-of-olympus/HF-Slot-GatesOfOlympus-v1.1.0.zip",
      "size": 12233191,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2051,7 +2238,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-gold-rush/HF-Slot-GoldRush-v1.1.0.zip",
      "size": 14350225,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2090,7 +2281,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-great-rhino/HF-Slot-GreatRhino-v1.1.0.zip",
      "size": 19502955,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2129,7 +2324,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-madame-destiny/HF-Slot-MadameDestiny-v1.1.0.zip",
      "size": 18988703,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2168,7 +2367,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-sugar-rush/HF-Slot-SugarRush-v1.1.0.zip",
      "size": 11054471,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2207,7 +2410,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-sweet-bonanza/HF-Slot-SweetBonanza-v1.1.0.zip",
      "size": 14077227,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2246,7 +2453,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-the-dog-house-megaways/HF-Slot-TheDogHouseMegaways-v1.1.0.zip",
      "size": 12513302,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2285,7 +2496,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-wolf-gold/HF-Slot-WolfGold-v1.1.0.zip",
      "size": 6337113,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2324,7 +2539,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-lucky-dragons/HF-Slot-LuckyDragons-v1.1.0.zip",
      "size": 7431286,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2363,7 +2582,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-3-genie-wishes/HF-Slot-3GenieWishes-v1.1.0.zip",
      "size": 18368032,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2402,7 +2625,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-gates-of-olympus-1000/HF-Slot-GatesOfOlympus1000-v1.1.0.zip",
      "size": 12673581,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2441,7 +2668,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-sweet-bonanza-1000/HF-Slot-SweetBonanza1000-v1.1.0.zip",
      "size": 14339118,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2480,7 +2711,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-fruit-party/HF-Slot-FruitParty-v1.1.0.zip",
      "size": 13626380,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
@@ -2519,7 +2754,11 @@
      "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/slot-gravity-bonanza/HF-Slot-GravityBonanza-v1.1.0.zip",
      "size": 3081986,
      "install": {
-      "kind": "files"
+      "kind": "files",
+      "platforms": [
+       "win",
+       "mac"
+      ]
      }
     }
    ],
