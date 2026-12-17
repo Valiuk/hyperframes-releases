@@ -6,7 +6,7 @@
 """
 import json, os, re, shutil, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 CATALOG_URL = "https://raw.githubusercontent.com/Valiuk/hyperframes-releases/main/catalog.json"
 SITE_URL = "https://claude.ai/artifact/LkP7XP5o5kyAjJY2CzoPMj"
 UA = "HyperframesManager/" + VERSION

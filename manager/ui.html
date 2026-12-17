@@ -132,7 +132,7 @@ const FILTERS=[['all','Усі'],['mine','Встановлені'],['upd','Оно
 const OPEN={app:'Запустити',setup:'Запустити',web:'Відкрити',files:'Відкрити папку',chrome:'Папка розширення Chrome'};
 const ORDER={'ae-plugin':0,'app':1,'web-tool':2,'ae-template':3};
 const GROUP={'ae-plugin':'Плагіни After Effects і Premiere','app':'Програми','web-tool':'Веб-інструменти','ae-template':'Шаблони та скрипти After Effects'};
-let D={tools:[]},filter='all',q='',prog={},open=null,view='list';
+let D={tools:[]},filter='all',q='',prog={},open=null,view='list',lastCheck=Date.now();
 const api=()=>window.pywebview.api;
 
 function toast(msgs,err){const box=$('toast');for(const m of msgs){const d=document.createElement('div');if(err)d.className='err';d.textContent=m;box.append(d);setTimeout(()=>d.remove(),err?12000:8000)}}
@@ -231,7 +231,7 @@ function render(){
   $('ver').textContent='v'+D.version;
   $('upd').textContent=D.updated?`Каталог оновлено ${new Date(D.updated).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}`:'';
 }
-async function load(refetch=true){
+async function load(refetch=true){if(refetch)lastCheck=Date.now();
   $('reload').disabled=true;
   try{const r=await api().load(refetch);if(r.error){$('list').innerHTML=`<div class="empty">${esc(r.error)}</div>`;return}D=r;if(r.prefs&&r.prefs.view)view=r.prefs.view;render()}
   finally{$('reload').disabled=false}
@@ -265,6 +265,18 @@ document.addEventListener('click',e=>{
 });
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 $('reload').onclick=()=>load(true);
+// Автоперевірка, поки вікно відкрите: раз на 30 хв і при поверненні у вікно, якщо минуло 10+ хв
+async function autoCheck(){
+  if(!D||(D.busy||[]).length||open)return;
+  lastCheck=Date.now();
+  const was=new Set(D.tools.filter(t=>t.status==='update').map(t=>t.id));
+  await load(true);
+  const fresh=D.tools.filter(t=>t.status==='update'&&!was.has(t.id));
+  if(fresh.length)toast([`З’явилися оновлення: ${fresh.map(t=>t.name).join(', ')}`]);
+}
+setInterval(autoCheck,30*60*1000);
+window.addEventListener('focus',()=>{if(Date.now()-lastCheck>10*60*1000)autoCheck()});
+
 function syncSettings(){const p=D.prefs||{};$('nOn').checked=p.notify!==false;$('nHours').value=String(p.notify_hours||3);
   const can=D.can_notify;$('nOn').disabled=$('nHours').disabled=$('nTest').disabled=!can;$('nHours').disabled=!can||p.notify===false;
   $('nNote').textContent=can?(p.notify===false?'Сповіщення вимкнено. Оновлення видно лише тут, у менеджері.':'Клік по сповіщенню відкриває менеджер.'):'Сповіщення працюють у зібраній програмі.'}
