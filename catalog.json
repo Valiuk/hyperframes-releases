@@ -29,7 +29,9 @@
      "size": 15788924,
      "install": {
       "kind": "self",
-      "platforms": []
+      "platforms": [
+       "none"
+      ]
      }
     }
    ],
