@@ -433,6 +433,27 @@
    "link": "",
    "releases": [
     {
+     "v": "1.1.1",
+     "date": "2026-12-17",
+     "notes": "Коли програму відкрито з After Effects чи Premiere, файли зберігаються в теку «YT Fragment» поруч зі збереженим проєктом. Для цього оновлено й плагін: постав його галочкою у встановлювачі або окремим архівом.",
+     "link": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.1/YT-Fragment-Setup-v1.1.1.exe",
+     "size": 171280340,
+     "files": [
+      {
+       "label": "Встановлювач для Windows",
+       "file": "YT-Fragment-Setup-v1.1.1.exe",
+       "size": 171280340,
+       "link": "https://github.com/Valiuk/hyperframes-releases/releases/download/yt-fragment-v1.1.1/YT-Fragment-Setup-v1.1.1.exe"
+      },
+      {
+       "label": "Плагін AE + Premiere",
+       "file": "YT-Fragment-AE-v1.1.1.zip",
+       "size": 14010,
+       "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/yt-fragment/YT-Fragment-AE-v1.1.1.zip"
+      }
+     ]
+    },
+    {
      "v": "1.1.0",
      "date": "2026-12-17",
      "notes": "Тепер є встановлювач: скачай YT-Fragment-Setup і запусти — він поставить програму з ярликами, за бажанням і плагін для AE та Premiere; видалити можна через «Програми» у Windows. Програма стала легшою (171 МБ замість 282) і швидше відкривається. Обличчя й голоси можна шукати лише на виділених фрагментах (пункт «Виділені фрагменти» у «Де шукати») — проміжки не аналізуються, для Scribe це ще й економія. На таймлайні можна виділяти кілька фрагментів (Alt + рамка або Ctrl + клік) і видаляти їх клавішею Delete. Пошук облич краще розрізняє людей, а «Тільки соло» більше не прибирає все. Зразки голосу для клонування довші й чистіші, і можна зберегти репліки лише вибраного спікера. Інтерфейс простіший: рідкісні налаштування сховані в «Налаштування».",
