@@ -591,14 +591,20 @@ def toast(title, body, launch="hfmanager://open"):
            '<text>%s</text><text>%s</text></binding></visual>'
            '<actions><action content="Відкрити менеджер" activationType="protocol" arguments="%s"/></actions></toast>'
            ) % (escape(launch), escape(title), escape(body), escape(launch))
+    import base64
+    aumid = AUMID if os.path.exists(_shortcut_path()) else POWERSHELL_AUMID
+    # Текст передаємо як base64 від UTF-8, а сам скрипт — через -EncodedCommand (UTF-16):
+    # так кирилиця не залежить від кодування консолі.
+    b64 = base64.b64encode(xml.encode("utf-8")).decode("ascii")
     ps = ("[Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=WindowsRuntime]>$null;"
           "[Windows.Data.Xml.Dom.XmlDocument,Windows.Data.Xml.Dom.XmlDocument,ContentType=WindowsRuntime]>$null;"
-          "$x=New-Object Windows.Data.Xml.Dom.XmlDocument;$x.LoadXml([Console]::In.ReadToEnd());"
+          "$x=New-Object Windows.Data.Xml.Dom.XmlDocument;"
+          "$x.LoadXml([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('%s')));"
           "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('%s').Show("
-          "[Windows.UI.Notifications.ToastNotification]::new($x))") % (
-        AUMID if os.path.exists(_shortcut_path()) else POWERSHELL_AUMID.replace("\\\\", "\\"))
-    subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], input=xml, text=True,
-                   encoding="utf-8", capture_output=True, creationflags=0x08000000)
+          "[Windows.UI.Notifications.ToastNotification]::new($x))") % (b64, aumid.replace("'", "''"))
+    enc = base64.b64encode(ps.encode("utf-16-le")).decode("ascii")
+    subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-EncodedCommand", enc],
+                   capture_output=True, creationflags=0x08000000)
 
 
 def pending_updates(catalog, state):
