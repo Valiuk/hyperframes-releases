@@ -65,7 +65,14 @@ class Api:
             "version": core.VERSION, "offline": offline, "updated": self.catalog.get("updated"),
             "tools": core.status(self.catalog, self.state), "busy": sorted(self.busy),
             "manager_update": upd, "adobe": core.adobe_running(),
+            "prefs": self.state.data.get("prefs", {}),
         }
+
+    def set_pref(self, key, value):
+        if key in ("view",) and value in ("list", "grid"):
+            self.state.data.setdefault("prefs", {})[key] = value
+            self.state.save()
+        return True
 
     def install(self, tid, optional=False):
         t = self._tool(tid)
