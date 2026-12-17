@@ -379,9 +379,17 @@
    "kind": "ae",
    "status": "release",
    "name": "Видалення об’єктів",
-   "desc": "AI-видалення об’єктів з відео: ProPainter локально та MiniMax-Remover на вибір.",
+   "desc": "AI-видалення об’єктів з відео: ProPainter, MiniMax-Remover і DiffuEraser на вибір.",
    "link": "",
    "releases": [
+    {
+     "v": "1.1.1",
+     "date": "2026-12-17",
+     "notes": "Панель сама запускає встановлення моделі, якої ще немає (ProPainter, MiniMax або DiffuEraser). Додано установник базового ProPainter. Установники ставлять Python, якщо його немає. Плавне зшивання країв без видимого стику, коректна обробка прозорих країв шару. В архіві install.bat.",
+     "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/propainter/HF-ProPainter-v1.1.1.zip",
+     "file": "HF-ProPainter-v1.1.1.zip",
+     "size": 26461
+    },
     {
      "v": "1.1.0",
      "date": "2026-12-17",
@@ -401,6 +409,9 @@
    ],
    "hosts": [
     "ae"
+   ],
+   "platforms": [
+    "win"
    ]
   },
   {
@@ -445,9 +456,17 @@
    "kind": "ae",
    "status": "release",
    "name": "Видалення фону",
-   "desc": "Прибирає фон із графіки та футажу, з окремим режимом для плаского фону.",
+   "desc": "Прибирає фон із картинок: точне зняття однотонного фону для графіки й нейромережа для фото та волосся.",
    "link": "",
    "releases": [
+    {
+     "v": "1.0.1",
+     "date": "2026-12-17",
+     "notes": "Інструмент обробки тепер в архіві: панель сама встановлює його під час першого запуску, окремо нічого шукати не треба. Режим «Графіка» з точним зняттям однотонного фону без ореолу, «Фото» з чіткими краями й окремий режим для волосся. Лише Windows. В архіві install.bat.",
+     "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/remove-bg/HF-RemoveBG-v1.0.1.zip",
+     "file": "HF-RemoveBG-v1.0.1.zip",
+     "size": 16185
+    },
     {
      "v": "1.0.0",
      "date": "2026-11-20",
@@ -459,6 +478,9 @@
    ],
    "hosts": [
     "ae"
+   ],
+   "platforms": [
+    "win"
    ]
   },
   {

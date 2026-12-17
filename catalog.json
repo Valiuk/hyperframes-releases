@@ -768,26 +768,26 @@
    "name": "Видалення об’єктів",
    "type": "ae-plugin",
    "type_label": "Плагін AE",
-   "description": "AI-видалення об’єктів з відео: ProPainter локально та MiniMax-Remover на вибір.",
+   "description": "AI-видалення об’єктів з відео: ProPainter, MiniMax-Remover і DiffuEraser на вибір.",
    "hosts": [
     "After Effects"
    ],
-   "version": "1.1.0",
+   "version": "1.1.1",
    "date": "2026-12-17",
-   "notes": "Результат одразу відеофайлом: MP4 (H.264), ProRes 422 HQ або PNG-секвенція. Таймер етапів обробки. Точніша обрізка кадру навколо маски. В архіві install.bat.",
+   "notes": "Панель сама запускає встановлення моделі, якої ще немає (ProPainter, MiniMax або DiffuEraser). Додано установник базового ProPainter. Установники ставлять Python, якщо його немає. Плавне зшивання країв без видимого стику, коректна обробка прозорих країв шару. В архіві install.bat.",
    "installer": true,
    "warning": null,
    "downloads": [
     {
      "label": "Завантажити",
-     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/propainter/HF-ProPainter-v1.1.0.zip",
-     "size": 24308,
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/propainter/HF-ProPainter-v1.1.1.zip",
+     "size": 26461,
      "install": {
       "kind": "cep",
       "src": "HF_ProPainter",
       "folder": "HF_ProPainter",
       "bundle_id": "com.hyperframes.propainter",
-      "bundle_version": "1.1.0",
+      "bundle_version": "1.1.1",
       "platforms": [
        "win"
       ]
@@ -795,6 +795,18 @@
     }
    ],
    "releases": [
+    {
+     "version": "1.1.1",
+     "date": "2026-12-17",
+     "notes": "Панель сама запускає встановлення моделі, якої ще немає (ProPainter, MiniMax або DiffuEraser). Додано установник базового ProPainter. Установники ставлять Python, якщо його немає. Плавне зшивання країв без видимого стику, коректна обробка прозорих країв шару. В архіві install.bat.",
+     "downloads": [
+      {
+       "label": "Завантажити",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/propainter/HF-ProPainter-v1.1.1.zip",
+       "size": 26461
+      }
+     ]
+    },
     {
      "version": "1.1.0",
      "date": "2026-12-17",
@@ -897,34 +909,45 @@
    "name": "Видалення фону",
    "type": "ae-plugin",
    "type_label": "Плагін AE",
-   "description": "Прибирає фон із графіки та футажу, з окремим режимом для плаского фону.",
+   "description": "Прибирає фон із картинок: точне зняття однотонного фону для графіки й нейромережа для фото та волосся.",
    "hosts": [
     "After Effects"
    ],
-   "version": "1.0.0",
-   "date": "2026-11-20",
-   "notes": "Плагін для After Effects. В архіві install.bat для встановлення в один клік.",
+   "version": "1.0.1",
+   "date": "2026-12-17",
+   "notes": "Інструмент обробки тепер в архіві: панель сама встановлює його під час першого запуску, окремо нічого шукати не треба. Режим «Графіка» з точним зняттям однотонного фону без ореолу, «Фото» з чіткими краями й окремий режим для волосся. Лише Windows. В архіві install.bat.",
    "installer": true,
    "warning": null,
    "downloads": [
     {
      "label": "Завантажити",
-     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/remove-bg/HF-RemoveBG-v1.0.0.zip",
-     "size": 9176,
+     "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/remove-bg/HF-RemoveBG-v1.0.1.zip",
+     "size": 16185,
      "install": {
       "kind": "cep",
       "src": "HF_RemoveBG",
       "folder": "HF_RemoveBG",
       "bundle_id": "com.hyperframes.removebg",
-      "bundle_version": "1.0.0",
+      "bundle_version": "1.0.1",
       "platforms": [
-       "win",
-       "mac"
+       "win"
       ]
      }
     }
    ],
    "releases": [
+    {
+     "version": "1.0.1",
+     "date": "2026-12-17",
+     "notes": "Інструмент обробки тепер в архіві: панель сама встановлює його під час першого запуску, окремо нічого шукати не треба. Режим «Графіка» з точним зняттям однотонного фону без ореолу, «Фото» з чіткими краями й окремий режим для волосся. Лише Windows. В архіві install.bat.",
+     "downloads": [
+      {
+       "label": "Завантажити",
+       "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/remove-bg/HF-RemoveBG-v1.0.1.zip",
+       "size": 16185
+      }
+     ]
+    },
     {
      "version": "1.0.0",
      "date": "2026-11-20",
