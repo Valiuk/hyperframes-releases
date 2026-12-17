@@ -16,35 +16,35 @@ def resource(name):
 
 class Api:
     def __init__(self):
-        self.window = None
-        self.state = core.State()
-        self.catalog = {"tools": []}
-        self.jobs = queue.Queue()
-        self.busy = set()
-        self.events = []          # події для вікна: вікно саме забирає їх через poll()
-        self.ev_lock = threading.Lock()
-        self.bg_started = False
+        self._window = None
+        self._state = core.State()
+        self._catalog = {"tools": []}
+        self._jobs = queue.Queue()
+        self._busy = set()
+        self._events = []          # події для вікна: вікно саме забирає їх через poll()
+        self._ev_lock = threading.Lock()
+        self._bg_started = False
         threading.Thread(target=self._worker, daemon=True).start()
 
     # ------------------------------------------------ службове
     def _js(self, fn, *args):
         """Не викликаємо evaluate_js з робочих потоків (це блокує вікно) — складаємо подію в чергу."""
-        with self.ev_lock:
+        with self._ev_lock:
             if fn == "progress":  # прогрес: лишаємо лише останній для кожного інструмента
-                self.events = [e for e in self.events if not (e[0] == "progress" and e[1][0] == args[0])]
-            self.events.append((fn, list(args)))
+                self._events = [e for e in self._events if not (e[0] == "progress" and e[1][0] == args[0])]
+            self._events.append((fn, list(args)))
 
     def poll(self):
-        with self.ev_lock:
-            ev, self.events = self.events, []
+        with self._ev_lock:
+            ev, self._events = self._events, []
         return ev
 
     def _tool(self, tid):
-        return next((t for t in self.catalog.get("tools", []) if t["id"] == tid), None)
+        return next((t for t in self._catalog.get("tools", []) if t["id"] == tid), None)
 
     def _worker(self):
         while True:
-            fn, tid = self.jobs.get()
+            fn, tid = self._jobs.get()
             try:
                 notes = fn() or []
                 self._js("done", tid, True, notes)
@@ -52,40 +52,40 @@ class Api:
                 traceback.print_exc()
                 self._js("done", tid, False, [str(e) or e.__class__.__name__])
             finally:
-                self.busy.discard(tid)
+                self._busy.discard(tid)
                 self._js("refresh")
 
     def _queue(self, tid, fn):
-        if tid in self.busy:
+        if tid in self._busy:
             return False
-        self.busy.add(tid)
+        self._busy.add(tid)
         self._js("queued", tid)
-        self.jobs.put((fn, tid))
+        self._jobs.put((fn, tid))
         return True
 
     # ------------------------------------------------ для інтерфейсу
     def load(self, refetch=True):
-        if not self.bg_started:  # реєстрацію сповіщень робимо після першого показу вікна
-            self.bg_started = True
+        if not self._bg_started:  # реєстрацію сповіщень робимо після першого показу вікна
+            self._bg_started = True
             threading.Timer(2.0, setup_background, args=(self,)).start()
         offline = False
-        if refetch or not self.catalog.get("tools"):
+        if refetch or not self._catalog.get("tools"):
             try:
-                self.catalog, offline = core.fetch_catalog()
+                self._catalog, offline = core.fetch_catalog()
             except Exception:
                 return {"error": "Немає інтернету, і каталог ще жодного разу не завантажувався."}
-        upd = core.manager_update(self.catalog)
+        upd = core.manager_update(self._catalog)
         return {
-            "version": core.VERSION, "offline": offline, "updated": self.catalog.get("updated"),
-            "tools": core.status(self.catalog, self.state), "busy": sorted(self.busy),
+            "version": core.VERSION, "offline": offline, "updated": self._catalog.get("updated"),
+            "tools": core.status(self._catalog, self._state), "busy": sorted(self._busy),
             "manager_update": upd, "adobe": core.adobe_running(),
-            "prefs": dict({"notify": True, "notify_hours": 3}, **self.state.data.get("prefs", {})),
+            "prefs": dict({"notify": True, "notify_hours": 3}, **self._state.data.get("prefs", {})),
             "can_notify": (core.IS_WIN or core.IS_MAC) and bool(core.exe_path()),
             "platform": core.PLATFORM, "sys_place": core.SYS_PLACE,
         }
 
     def set_pref(self, key, value):
-        prefs = self.state.data.setdefault("prefs", {})
+        prefs = self._state.data.setdefault("prefs", {})
         if key == "view" and value in ("list", "grid"):
             prefs[key] = value
         elif key == "notify":
@@ -97,7 +97,7 @@ class Api:
                 core.set_schedule(True, int(value))
         else:
             return False
-        self.state.save()
+        self._state.save()
         return True
 
     def test_notify(self):
@@ -109,26 +109,26 @@ class Api:
         if not t:
             return False
         prog = lambda x, text: self._js("progress", tid, x, text)
-        return self._queue(tid, lambda: core.install_tool(t, self.state, prog, include_optional=optional))
+        return self._queue(tid, lambda: core.install_tool(t, self._state, prog, include_optional=optional))
 
     def update_all(self):
         old = []  # старі копії з Program Files збираємо з усіх панелей і прибираємо одним запитом
         n = 0
-        for s in core.status(self.catalog, self.state):
+        for s in core.status(self._catalog, self._state):
             if s["status"] in ("update", "partial"):
                 t = self._tool(s["id"])
                 prog = (lambda tid: (lambda x, text: self._js("progress", tid, x, text)))(t["id"])
-                n += bool(self._queue(t["id"], (lambda t, prog: lambda: core.install_tool(t, self.state, prog, old_copies=old))(t, prog)))
+                n += bool(self._queue(t["id"], (lambda t, prog: lambda: core.install_tool(t, self._state, prog, old_copies=old))(t, prog)))
         if n:
             self._queue("__cleanup", lambda: core.remove_system_copies(old))
         return n
 
     def uninstall(self, tid):
         t = self._tool(tid)
-        return bool(t) and self._queue(tid, lambda: core.uninstall_tool(t, self.state))
+        return bool(t) and self._queue(tid, lambda: core.uninstall_tool(t, self._state))
 
     def remove_system_copy(self, tid):
-        s = next((x for x in core.status(self.catalog, self.state) if x["id"] == tid), None)
+        s = next((x for x in core.status(self._catalog, self._state) if x["id"] == tid), None)
         if not s or not s.get("system_copy"):
             return False
         return self._queue(tid, lambda: core.remove_system_copy(s["system_copy"]))
@@ -143,7 +143,7 @@ class Api:
         webbrowser.open(core.SITE_URL)
 
     def self_update(self):
-        info = core.manager_update(self.catalog)
+        info = core.manager_update(self._catalog)
         if not info:
             return False
 
@@ -165,7 +165,7 @@ def setup_background(api):
     except Exception:
         pass
     try:
-        prefs = api.state.data.setdefault("prefs", {})
+        prefs = api._state.data.setdefault("prefs", {})
         icon = os.path.join(core.paths()["data"], "icon.png")
         if not os.path.exists(icon) and os.path.exists(resource("icon.png")):
             os.makedirs(os.path.dirname(icon), exist_ok=True)
@@ -176,7 +176,7 @@ def setup_background(api):
             if prefs.get("task_exe") != core.exe_path() or not core.schedule_exists():
                 if core.set_schedule(True, prefs.get("notify_hours", 3)):
                     prefs["task_exe"] = core.exe_path()
-                    api.state.save()
+                    api._state.save()
     except Exception:
         traceback.print_exc()
     finally:
@@ -191,7 +191,7 @@ def main():
     api = Api()
     win = webview.create_window("Hyperframes Manager", resource("ui.html"), js_api=api,
                                 width=1060, height=760, min_size=(760, 520), background_color="#131418")
-    api.window = win
+    api._window = win
     webview.start(debug=bool(os.environ.get("HFM_DEBUG")))
 
 

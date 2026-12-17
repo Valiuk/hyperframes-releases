@@ -39,6 +39,7 @@
 - Програма для Windows (Python + pywebview): читає кореневий catalog.json, знаходить встановлене, ставить/оновлює одною кнопкою, «Оновити все», самооновлення. Опис — `manager/README.md`.
 - Вона покладається на `downloads[].install` у публічному каталозі (генерує build.py з архівів: `cep` {src, folder, bundle_id, bundle_version} / `app` {run} / `web` {open} / `chrome` {src} / `setup` {detect} / `files` {optional}). Новий тип архіву → перевірити, що build.py визначає його правильно. Для встановлювачів .exe — поле `app_path` у інструмента site/catalog.json (шлях до exe після встановлення).
 - Під час встановлення/оновлення панелі менеджер сам прибирає її стару копію з Program Files (один запит UAC; для «Оновити все» — один на всі).
+- У класі Api (manager/app.py) усі поля — лише з підкресленням (`self._window` тощо): pywebview рекурсивно обходить публічні атрибути js_api, і доступ до Window з фонового потоку вішав вікно на старті.
 - Сповіщення: завдання Планувальника запускає exe з `--check` (див. manager/README.md); вимикач і частота — в менеджері.
 - Версію CEP-плагіна менеджер звіряє з `ExtensionBundleVersion` у manifest — при релізі плагіна піднімати її в manifest.
 - Новий реліз менеджера: підняти `VERSION` у `manager/hfm_core.py`, Іван збирає `manager\build_exe.bat` → exe у `files/manager/Hyperframes-Manager-v<версія>.exe`, у site/catalog.json `site.manager = {version, url, size, notes}` + реліз картки `hyperframes-manager`.
