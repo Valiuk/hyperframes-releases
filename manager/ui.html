@@ -245,7 +245,7 @@ window.hfm={
     const t=D.tools.find(x=>x.id===id);
     if(id==='__cleanup'){if(notes.length)toast(notes,!ok);return}
     if(ok)toast([`${t?t.name:'Менеджер'}: готово.`,...notes]);else toast([`${t?t.name:'Менеджер'}: ${notes[0]||'помилка'}`],true)},
-  refresh(){load(false)},
+  refresh(){clearTimeout(window.__rt);window.__rt=setTimeout(()=>load(false),150)},
   restarting(){toast(['Менеджер перезапускається з новою версією…'])}
 };
 document.addEventListener('click',e=>{
@@ -278,8 +278,15 @@ const setView=v=>{view=v;render();try{api().set_pref('view',v)}catch(e){}};
 $('vList').onclick=()=>setView('list');$('vGrid').onclick=()=>setView('grid');
 $('updAll').onclick=async()=>{const n=await api().update_all();if(n)toast([`Оновлюю: ${n}`])};
 $('site').onclick=e=>{e.preventDefault();api().open_site()};
-window.addEventListener('pywebviewready',()=>load(true));
-if(window.pywebview&&window.pywebview.api)load(true);
+let polling=false;
+async function poll(){
+  if(polling)return;polling=true;
+  try{const ev=await api().poll();for(const [fn,args] of ev){try{hfm[fn](...args)}catch(e){console.error(e)}}}
+  catch(e){}finally{polling=false}
+}
+let started=false;
+function start(){if(started||!(window.pywebview&&window.pywebview.api))return;started=true;load(true);setInterval(poll,400)}
+window.addEventListener('pywebviewready',start);start();
 }
 </script>
 </body></html>

@@ -21,12 +21,23 @@ class Api:
         self.catalog = {"tools": []}
         self.jobs = queue.Queue()
         self.busy = set()
+        self.events = []          # події для вікна: вікно саме забирає їх через poll()
+        self.ev_lock = threading.Lock()
+        self.bg_started = False
         threading.Thread(target=self._worker, daemon=True).start()
 
     # ------------------------------------------------ службове
     def _js(self, fn, *args):
-        if self.window:
-            self.window.evaluate_js("hfm.%s(%s)" % (fn, ",".join(json.dumps(a, ensure_ascii=False) for a in args)))
+        """Не викликаємо evaluate_js з робочих потоків (це блокує вікно) — складаємо подію в чергу."""
+        with self.ev_lock:
+            if fn == "progress":  # прогрес: лишаємо лише останній для кожного інструмента
+                self.events = [e for e in self.events if not (e[0] == "progress" and e[1][0] == args[0])]
+            self.events.append((fn, list(args)))
+
+    def poll(self):
+        with self.ev_lock:
+            ev, self.events = self.events, []
+        return ev
 
     def _tool(self, tid):
         return next((t for t in self.catalog.get("tools", []) if t["id"] == tid), None)
@@ -54,6 +65,9 @@ class Api:
 
     # ------------------------------------------------ для інтерфейсу
     def load(self, refetch=True):
+        if not self.bg_started:  # реєстрацію сповіщень робимо після першого показу вікна
+            self.bg_started = True
+            threading.Timer(2.0, setup_background, args=(self,)).start()
         offline = False
         if refetch or not self.catalog.get("tools"):
             try:
@@ -142,6 +156,14 @@ class Api:
 
 def setup_background(api):
     """Перший запуск і кожен наступний: зареєструвати сповіщення й (пере)створити завдання з актуальним шляхом exe."""
+    com = None
+    try:
+        if core.IS_WIN:
+            import pythoncom
+            pythoncom.CoInitialize()
+            com = pythoncom
+    except Exception:
+        pass
     try:
         prefs = api.state.data.setdefault("prefs", {})
         icon = os.path.join(core.paths()["data"], "icon.png")
@@ -157,6 +179,9 @@ def setup_background(api):
                     api.state.save()
     except Exception:
         traceback.print_exc()
+    finally:
+        if com:
+            com.CoUninitialize()
 
 
 def main():
@@ -164,7 +189,6 @@ def main():
         core.check_and_notify()
         return
     api = Api()
-    threading.Thread(target=setup_background, args=(api,), daemon=True).start()
     win = webview.create_window("Hyperframes Manager", resource("ui.html"), js_api=api,
                                 width=1060, height=760, min_size=(760, 520), background_color="#131418")
     api.window = win
