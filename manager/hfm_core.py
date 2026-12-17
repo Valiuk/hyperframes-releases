@@ -6,7 +6,7 @@
 """
 import json, os, re, shutil, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 CATALOG_URL = "https://raw.githubusercontent.com/Valiuk/hyperframes-releases/main/catalog.json"
 SITE_URL = "https://claude.ai/artifact/LkP7XP5o5kyAjJY2CzoPMj"
 UA = "HyperframesManager/" + VERSION
@@ -232,7 +232,7 @@ def status(catalog, state):
             "id": t["id"], "name": t["name"], "type": t.get("type"), "type_label": t.get("type_label"),
             "description": t.get("description", ""), "warning": t.get("warning"), "hosts": t.get("hosts", []),
             "version": t["version"], "installed_version": cur, "date": t.get("date"), "notes": t.get("notes", ""),
-            "status": s, "comps": comps,
+            "status": s, "comps": comps, "guide": t.get("guide") or [], "models": t.get("models") or [],
             "system_copy": next((c["system_copy"] for c in comps if c.get("system_copy")), None),
         })
     return out
