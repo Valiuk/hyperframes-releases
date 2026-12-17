@@ -2,9 +2,34 @@
  "site": {
   "channel": "",
   "updated": "2026-12-17",
-  "video_base": "https://valiuk.github.io/hyperframes-releases"
+  "video_base": "https://valiuk.github.io/hyperframes-releases",
+  "manager": {
+   "version": "1.0.0",
+   "url": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.0.exe",
+   "size": 15788924,
+   "notes": "перша версія"
+  }
  },
  "tools": [
+  {
+   "id": "hyperframes-manager",
+   "kind": "app",
+   "status": "release",
+   "name": "Hyperframes Manager",
+   "desc": "Програма для Windows, що ставить і оновлює всі плагіни й програми Hyperframes однією кнопкою: знаходить уже встановлене, «Оновити все», сповіщення про нові версії навіть коли вона закрита. Оновлює й сама себе.",
+   "warn": "Windows може показати «Windows захистила ваш ПК» — натисни «Докладніше» → «Виконати все одно». Поклади exe у постійну папку (наприклад, «Документи») і запускай звідти.",
+   "link": "",
+   "releases": [
+    {
+     "v": "1.0.0",
+     "date": "2026-12-17",
+     "notes": "Перша версія: каталог списком або сіткою, встановлення й оновлення одним кліком, прибирання старих копій з Program Files, сповіщення Windows.",
+     "link": "https://github.com/Valiuk/hyperframes-releases/raw/main/files/manager/Hyperframes-Manager-v1.0.0.exe",
+     "file": "Hyperframes-Manager-v1.0.0.exe",
+     "size": 15788924
+    }
+   ]
+  },
   {
    "id": "ae-kit",
    "kind": "ae",

@@ -42,4 +42,5 @@
 - У класі Api (manager/app.py) усі поля — лише з підкресленням (`self._window` тощо): pywebview рекурсивно обходить публічні атрибути js_api, і доступ до Window з фонового потоку вішав вікно на старті.
 - Сповіщення: завдання Планувальника запускає exe з `--check` (див. manager/README.md); вимикач і частота — в менеджері.
 - Версію CEP-плагіна менеджер звіряє з `ExtensionBundleVersion` у manifest — при релізі плагіна піднімати її в manifest.
-- Новий реліз менеджера: підняти `VERSION` у `manager/hfm_core.py`, Іван збирає `manager\build_exe.bat` → exe у `files/manager/Hyperframes-Manager-v<версія>.exe`, у site/catalog.json `site.manager = {version, url, size, notes}` + реліз картки `hyperframes-manager`.
+- Новий реліз менеджера: підняти `VERSION` у `manager/hfm_core.py`, Іван збирає `manager\build_exe.bat` (або GitHub Actions → Build Hyperframes Manager → Run workflow, там і Mac) → exe у `files/manager/Hyperframes-Manager-v<версія>.exe` (перевірити, що збірка свіжа: PyInstaller CArchiveReader, вміст `app`/`ui.html`), у site/catalog.json `site.manager = {version, url, size, notes}` (+ для Mac `mac_arm64`/`mac_x64: {url,size}`) + реліз картки `hyperframes-manager`. Картка менеджера має install.kind `self` і `platforms: []` — сам менеджер її не показує.
+- Випущено: 1.0.0 (2026-12-17, лише Windows).

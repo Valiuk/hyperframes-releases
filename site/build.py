@@ -29,6 +29,7 @@ def _plats(t,m,names=()):
     if bats and not any(x.endswith('.sh') for x in low): return ['win']
     return ['win','mac']
 def install_meta(url,t,size):
+    if t['id']=='hyperframes-manager': return {'kind':'self','platforms':[]}  # сам менеджер: у менеджері не показується
     m=_install_meta(url,t,size)
     names=[]
     if '/raw/main/' in url and url.endswith('.zip'):
